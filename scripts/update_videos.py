@@ -220,9 +220,9 @@ def build_tutos(vids):
 <meta property="og:url" content="{SITE}/tutoriels.html">
 <meta property="og:title" content="{H.escape(title)}">
 <meta property="og:description" content="{H.escape(desc)}">
-<meta property="og:image" content="{SITE}/og-image.png">
+<meta property="og:image" content="{SITE}/og-savoir-bim.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{SITE}/og-image.png">
+<meta name="twitter:image" content="{SITE}/og-savoir-bim.png">
 <script type="application/ld+json">{js_str_ld(ld)}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
