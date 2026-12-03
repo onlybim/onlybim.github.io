@@ -4,7 +4,7 @@
 Utilise l'API YouTube Data v3 (clé dans la variable d'environnement YOUTUBE_API_KEY).
 
 Ce que le script met à jour :
-  - index.html : la liste des miniatures  var V=[...];
+  - savoir-bim.html : la liste des miniatures  var V=[...];
                  le compteur  <span id="nbvid">N</span>
                  la liste des pastilles « Déjà filmé »  var S=[...];
   - tutoriels.html : la page complète « Tous les tutoriels » (réécrite à chaque fois)
@@ -18,7 +18,7 @@ import json, os, re, sys, urllib.parse, urllib.request
 CHANNEL_ID = "UCTEBEqyBe2bzaXNAz3-7LKw"
 UPLOADS = "UU" + CHANNEL_ID[2:]          # liste « Mises en ligne » de la chaîne
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-INDEX = os.path.join(ROOT, "index.html")
+INDEX = os.path.join(ROOT, "savoir-bim.html")
 TUTOS = os.path.join(ROOT, "tutoriels.html")
 SITEMAP = os.path.join(ROOT, "sitemap.xml")
 SITE = "https://onlybim.ca"
@@ -248,7 +248,7 @@ def build_tutos(vids):
 </ul></div>
 <section class="cta"><div class="wrap">
   <h2>Un problème Revit ou BIM précis ?</h2>
-  <a class="btn" href="/#contact">ÉCRIS-MOI</a>
+  <a class="btn" href="/savoir-bim.html#contact">ÉCRIS-MOI</a>
 </div></section>
 </main>
 <footer><div class="wrap">OnlyBim · onlybim.ca · <a href="/">Accueil</a> · <a href="https://www.youtube.com/channel/{CHANNEL_ID}" target="_blank" rel="noopener">Chaîne YouTube</a> · <a href="confidentialite-particulier.html">Politique de confidentialité</a></div></footer>
@@ -266,6 +266,8 @@ def build_sitemap(last):
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{SITE}/</loc><lastmod>{day}</lastmod></url>
+  <url><loc>{SITE}/bim-ia.html</loc><lastmod>{day}</lastmod></url>
+  <url><loc>{SITE}/savoir-bim.html</loc><lastmod>{day}</lastmod></url>
   <url><loc>{SITE}/tutoriels.html</loc><lastmod>{day}</lastmod></url>
   <url><loc>{SITE}/confidentialite-particulier.html</loc></url>
   <url><loc>{SITE}/confidentialite-entreprise.html</loc></url>
@@ -295,11 +297,11 @@ def main():
     html2, n2 = re.subn(r'(<span id="nbvid">)\d+(</span>)', lambda m: f"{m.group(1)}{len(vids)}{m.group(2)}", html2, count=1)
     html2, n3 = re.subn(r"var S=\[\[.*?\]\];", lambda m: new_chips, html2, count=1, flags=re.S)
     if n1 != 1 or n2 != 1 or n3 != 1:
-        sys.exit("Repères introuvables dans index.html : on ne touche à rien.")
+        sys.exit("Repères introuvables dans savoir-bim.html : on ne touche à rien.")
 
     changed = []
     if write_if_changed(INDEX, html2):
-        changed.append("index.html")
+        changed.append("savoir-bim.html")
     if write_if_changed(TUTOS, build_tutos(vids)):
         changed.append("tutoriels.html")
     if write_if_changed(SITEMAP, build_sitemap(vids[0]["published"])):

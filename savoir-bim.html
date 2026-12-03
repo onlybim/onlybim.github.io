@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tutoriels Revit en français | Consultante BIM à Montréal – OnlyBim</title>
+<meta name="description" content="Tutoriels Revit gratuits en français, spécialité structure. Amélie, experte et consultante BIM à Montréal : aide en vidéo et formation BIM.">
+<link rel="canonical" href="https://onlybim.ca/savoir-bim.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:site_name" content="OnlyBim">
+<meta property="og:url" content="https://onlybim.ca/savoir-bim.html">
+<meta property="og:title" content="Tutoriels Revit en français | Consultante BIM à Montréal – OnlyBim">
+<meta property="og:description" content="Tutoriels Revit gratuits en français, spécialité structure. Experte et consultante BIM à Montréal : aide en vidéo et formation BIM.">
+<meta property="og:image" content="https://onlybim.ca/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OnlyBim : le savoir BIM accessible à tous. Aide Revit et BIM en vidéo.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://onlybim.ca/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"OnlyBim","url":"https://onlybim.ca/","image":"https://onlybim.ca/og-image.png","description":"Tutoriels Revit gratuits en français, consultation et formation BIM, spécialité structure, par Amélie, experte BIM à Montréal.","address":{"@type":"PostalAddress","addressLocality":"Montréal","addressRegion":"QC","addressCountry":"CA"},"areaServed":["Montréal","Québec","Canada"],"serviceType":["Consultation BIM","Formation BIM","Formation Revit","Aide Revit en vidéo","Stratégie de déploiement BIM"],"knowsAbout":["Revit","BIM","Dynamo","Revit Structure","Modélisation BIM","Structure","Architecture","Mécanique"],"founder":{"@type":"Person","name":"Amélie","jobTitle":"Experte et consultante BIM"},"sameAs":["https://www.youtube.com/channel/UCTEBEqyBe2bzaXNAz3-7LKw"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Les tutoriels Revit sont-ils vraiment gratuits ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Tous mes tutoriels Revit sont gratuits, en français, sur ma chaîne YouTube."}},{"@type":"Question","name":"Sur quels sujets et quelles versions de Revit portent tes tutoriels ?","acceptedAnswer":{"@type":"Answer","text":"Mes tutoriels portent surtout sur la structure dans Revit 2024 et 2026 : murs, poteaux, semelles, dalles, poutres, familles paramétriques et fichier central. En consultation, je travaille aussi en architecture, en mécanique, avec Dynamo, Python et l'intelligence artificielle."}},{"@type":"Question","name":"Comment fonctionne l'aide Revit en vidéo ?","acceptedAnswer":{"@type":"Answer","text":"Tu me décris ton problème dans le formulaire, avec tes fichiers au besoin. Je te réponds avec une vidéo claire, que tu peux garder et revoir. Le délai est raisonnable et dépend de ton budget. Je ne fais pas que des vidéos : selon ton besoin, je peux aussi fournir des outils BIM, comme des familles Revit, des tableaux Excel ou des scripts."}},{"@type":"Question","name":"Mes fichiers Revit restent-ils confidentiels ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Tes fichiers ne sont ni partagés ni utilisés dans mes vidéos publiques, et ils sont détruits 30 jours après la livraison de ta solution."}},{"@type":"Question","name":"Qui est derrière OnlyBim ?","acceptedAnswer":{"@type":"Answer","text":"Je m'appelle Amélie. Je suis spécialiste BIM, avec une spécialité en structure. Je possède aussi une base de connaissances en mécanique et en architecture. Je travaille avec Revit et Dynamo, et j'utilise l'IA pour automatiser les tâches répétitives. Je suis consultante BIM pour des firmes d'ingénierie, à distance, partout au Québec et au Canada, en français ou en anglais. J'enseigne aussi Revit : mes tutoriels gratuits sont sur YouTube et mis à jour quotidiennement. Ton équipe veut intégrer l'IA à ses méthodes BIM ? Va voir Le BIM augmenté par l'IA."}}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* ===== Base ===== */
+:root{
+  --bg:#FFFFFF; --fg:#0F1A24; --muted:#55636F; --line:#E3E8EC; --accent:#0B73B8; --tint:#E4F2FA; --night:#0F1A24;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid #0B73B8;outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.025em;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:999px;font:700 15px var(--font);letter-spacing:.04em;text-decoration:none;cursor:pointer;background:var(--accent);color:#fff}
+.btn.line{background:transparent;color:var(--fg);border:1.5px solid var(--fg)}
+
+/* ===== En-tête ===== */
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding-block:20px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:26px;letter-spacing:-.02em;text-decoration:none}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px;background:var(--tint);color:var(--accent)}
+.badge i{width:8px;height:8px;border-radius:50%;background:currentColor}
+
+/* ===== Haut de page : grille =====
+   Cellulaire : phrase d'accroche, boule, titre, tutoriels, « Je suis » (une colonne).
+   Ordinateur : phrase d'accroche sur toute la largeur ; titre + tutoriels à gauche (~27 %),
+   boule puis « Je suis » et étapes à droite (~73 %). */
+.hero{display:grid;grid-template-columns:1fr;grid-template-areas:"T" "R" "H" "X" "P";gap:24px;align-items:start;padding-block:32px 40px}
+.hero .tagline{grid-area:T;margin:0 0 4px;padding:0;font-size:36px;font-weight:800;line-height:1.05;letter-spacing:-.025em;color:var(--fg);text-align:left;text-wrap:balance}
+.hero .tagline em{font-style:normal;color:var(--accent)}
+.hero .vidcol{grid-area:R}
+.hero .side{display:contents}
+.hero .pick{grid-area:P}
+
+/* titre « Une demande Revit ? … » */
+.hero h1{grid-area:H;margin:0;font-size:26px;font-weight:800;line-height:1.15;text-align:left;text-wrap:wrap;border-left:4px solid var(--accent);padding-left:16px}
+
+/* tutoriels YouTube */
+.sideproof{grid-area:X;margin-top:12px;container-type:inline-size}
+.sideproof h2{margin:0 0 14px;white-space:nowrap;font-size:14px;font-size:min(5.5cqw,26px);font-weight:800;letter-spacing:-.025em;line-height:1.2;text-align:justify;text-align-last:justify}
+.thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.th{position:relative;aspect-ratio:16/9;border-radius:12px;background:#0F1A24;color:#fff;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;text-decoration:none;
+  background-image:linear-gradient(rgba(120,190,230,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(120,190,230,.12) 1px,transparent 1px);background-size:22px 22px}
+.th .tb{display:contents}
+/* vraie miniature YouTube, qui remplit la carte */
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.th:hover img{transform:scale(1.04)}
+.th .dur{position:absolute;right:6px;bottom:6px;z-index:1;font:600 11px/1 var(--font);font-style:normal;color:#fff;background:rgba(0,0,0,.82);padding:3px 5px;border-radius:4px}
+.th .ttl{display:none}
+.sideproof .btn{float:right;min-height:36px;padding:0 18px;font-size:12px;margin-top:14px}
+
+/* « Je suis » et étapes */
+.hero .seglabel{font-size:21px;font-weight:700;letter-spacing:-.01em;color:var(--fg);margin:0 0 12px}
+.seg{display:flex;gap:6px;padding:5px;background:#EEF3F6;border-radius:999px;max-width:520px}
+.seg button{flex:1;font:600 18px var(--font);padding:15px 14px;border:0;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-selected="true"]{background:#fff;color:var(--fg);box-shadow:0 1px 4px rgba(15,26,36,.18)}
+ol.steps{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+ol.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
+ol.steps b.n{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center}
+ol.steps strong{display:block;font-size:17px}
+ol.steps .d{color:var(--muted);font-size:15px}
+.hero .fn{margin:22px 0 0;font-size:14px;line-height:1.4;color:var(--muted);font-style:italic}
+.hero .fn:empty{display:none}
+.hero .fn a{color:var(--accent);font-weight:600;font-style:normal;text-decoration:none;white-space:nowrap}
+.hero .fn a:hover{text-decoration:underline}
+
+/* ===== Rectangle sombre : photo à gauche, boule à droite ===== */
+.vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background-color:#12202C;color:#fff;font-family:var(--font);text-align:left;
+  box-shadow:0 18px 50px -22px rgba(15,26,36,.5);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.vid.drag{cursor:grabbing}
+.vid.open{cursor:pointer}
+/* quadrillage, effacé en fondu rond derrière la boule */
+.vid::before{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .9s ease;
+  background-image:linear-gradient(rgba(120,190,230,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(120,190,230,.10) 1px,transparent 1px);background-size:28px 28px;
+  -webkit-mask-image:radial-gradient(circle at var(--sx,60%) 50%,transparent 0,transparent calc(var(--sr,60px)*.95),rgba(0,0,0,.35) calc(var(--sr,60px)*1.12),#000 calc(var(--sr,60px)*1.3));
+  mask-image:radial-gradient(circle at var(--sx,60%) 50%,transparent 0,transparent calc(var(--sr,60px)*.95),rgba(0,0,0,.35) calc(var(--sr,60px)*1.12),#000 calc(var(--sr,60px)*1.3))}
+.vid.open::before{opacity:0}
+.vid .ph{position:absolute;left:0;top:-10%;width:42%;height:auto;filter:brightness(.62) contrast(1.05);opacity:.5;transition:opacity .9s ease;
+  -webkit-mask-image:linear-gradient(to right,#000 22%,rgba(0,0,0,.92) 34%,rgba(0,0,0,.74) 46%,rgba(0,0,0,.5) 58%,rgba(0,0,0,.28) 70%,rgba(0,0,0,.12) 82%,rgba(0,0,0,.04) 92%,transparent 100%),linear-gradient(to bottom,#000 35%,rgba(0,0,0,.9) 46%,rgba(0,0,0,.72) 58%,rgba(0,0,0,.5) 69%,rgba(0,0,0,.3) 79%,rgba(0,0,0,.14) 88%,rgba(0,0,0,.04) 95%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,#000 22%,rgba(0,0,0,.92) 34%,rgba(0,0,0,.74) 46%,rgba(0,0,0,.5) 58%,rgba(0,0,0,.28) 70%,rgba(0,0,0,.12) 82%,rgba(0,0,0,.04) 92%,transparent 100%),linear-gradient(to bottom,#000 35%,rgba(0,0,0,.9) 46%,rgba(0,0,0,.72) 58%,rgba(0,0,0,.5) 69%,rgba(0,0,0,.3) 79%,rgba(0,0,0,.14) 88%,rgba(0,0,0,.04) 95%,transparent 100%);mask-composite:intersect}
+.vid:hover .ph{opacity:.65}
+.vid.open .ph{opacity:0}
+.vid canvas.sph{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* carte de texte qui apparaît quand on clique sur un mot de la boule */
+.vid .sphcard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;visibility:hidden;opacity:0;overflow:auto;
+  padding:22px 24px;border-radius:14px;color:#E6F0F7;cursor:auto;text-align:left;
+  background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--cc) 38%,transparent),transparent 60%),rgba(15,26,36,.45);
+  border:1px solid color-mix(in srgb,var(--cc) 45%,transparent)}
+.vid .sphcard h3{margin:0 28px 10px 0;font-size:22px;line-height:1.15;font-weight:800;letter-spacing:-.015em;color:color-mix(in srgb,var(--cc) 35%,#fff);text-shadow:0 1px 10px rgba(15,26,36,.9)}
+.vid .sphcard p{margin:0;font-size:16px;line-height:1.5;color:#C9D8E3;text-shadow:0 1px 10px rgba(15,26,36,.9)}
+.vid .sphcard .x{position:absolute;top:8px;right:10px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.vid .sphcard .x:hover{background:rgba(255,255,255,.18)}
+.vid .sphcard .go{align-self:flex-start;margin-top:.9em;font-size:clamp(14px,1.6cqw,18px);font-weight:600;color:color-mix(in srgb,var(--cc) 60%,#fff);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--cc) 50%,transparent);padding-bottom:3px;cursor:pointer;transition:color .2s,border-color .2s,transform .2s}
+.vid .sphcard .go:hover,.vid .sphcard .go:focus-visible{color:#fff;border-color:#fff;transform:translateX(3px);outline:none}
+
+/* ===== Exemples ===== */
+.examples{background:#F3F6F8;border-block:1px solid var(--line)}
+.examples .wrap{padding-block:32px;display:flex;flex-direction:column;gap:14px}
+.examples h2{font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px 9px 12px;font-weight:500;font-size:15px;text-decoration:none;color:var(--fg);transition:border-color .2s,color .2s}
+.chips a svg{flex:none;width:18px;height:18px}
+.chips a:hover,.chips a:focus-visible{border-color:var(--accent);color:var(--accent)}
+
+/* ===== Contact ===== */
+.examples .all{align-self:flex-start;font-weight:700;color:var(--accent);text-decoration:none}
+.examples .all:hover{text-decoration:underline}
+.faq{background:#F3F6F8;border-block:1px solid var(--line)}
+.faq .wrap{padding-block:40px;max-width:760px}
+.faq h2{font-size:clamp(22px,2.6vw,28px);font-weight:800;margin:0 0 16px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;padding:14px 18px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--accent);flex:none}
+.faq details[open] summary::after{content:"\2212"}
+.faq summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
+.faq details p{margin:0;padding:0 18px 12px;color:#2F4452;font-size:16px;line-height:1.6}
+.contact{background:var(--tint)}
+.contact .wrap{padding-block:40px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px 48px;align-items:start}
+.contact h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+.contact p{margin:10px 0 0;color:#2F4452;max-width:46ch}
+form.f{display:flex;flex-direction:column;gap:14px;background:#fff;border-radius:14px;padding:22px;border:1px solid #CFE3F0}
+form.f label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+form.f input,form.f textarea,form.f select{font:400 16px var(--font);padding:12px 14px;border:1px solid #C9D3DA;border-radius:10px;background:#fff;color:var(--fg);width:100%}
+form.f textarea{min-height:110px;resize:vertical}
+form.f .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+form.f .ok:empty{display:none}
+form.f .ok{font-size:14px;color:#2F4452;background:#F3F6F8;border-radius:8px;padding:10px 12px}
+
+/* ===== Bas de page ===== */
+footer{padding-block:22px;color:var(--muted);font-size:14px}
+footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+footer a:hover{color:var(--accent)}
+
+/* ===== Petit cellulaire (560 px et moins) ===== */
+@media (max-width:560px){
+  /* liste de vidéos à la YouTube : miniature à gauche, titre à côté */
+  .thumbs{display:flex;flex-direction:column;gap:16px}
+  .th{flex-direction:row;align-items:flex-start;gap:12px;aspect-ratio:auto;background:none;padding:0;border-radius:0;overflow:visible;color:var(--fg)}
+  .th .tb{display:flex;flex-direction:column;justify-content:flex-end;position:relative;flex:0 0 46%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;padding:9px;color:#fff;background-color:#0F1A24;background-image:linear-gradient(rgba(120,190,230,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(120,190,230,.12) 1px,transparent 1px);background-size:18px 18px}
+  .th .dur{display:block;position:absolute;right:5px;bottom:5px;font:600 11px/1 var(--font);font-style:normal;color:#fff;background:rgba(0,0,0,.82);padding:3px 5px;border-radius:4px}
+  .th .ttl{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+  .th .ttl strong{font-size:15px;line-height:1.28;font-weight:600;letter-spacing:-.005em}
+  .th .ttl .ch{font-size:13px;color:var(--muted)}
+  .vid .sphcard{padding:12px 14px;border-radius:10px}
+  .vid .sphcard h3{font-size:15px;margin-bottom:5px}
+  .vid .sphcard p{font-size:12.5px;line-height:1.4}
+  .vid .sphcard .x{width:26px;height:26px;font-size:16px;top:5px;right:6px}
+  .vid .sphcard .go{font-size:12.5px;margin-top:8px}
+}
+
+/* ===== Grand cellulaire et plus (561 px et plus) : la carte remplit un grand rectangle ===== */
+@media (min-width:561px){
+  .vid{container-type:inline-size}
+  .vid .sphcard{left:8%;top:13%;width:82%;height:66%;max-height:none;transform-origin:center;display:flex;flex-direction:column;justify-content:center;padding:3% 5.5%;border-radius:16px}
+  .vid .sphcard h3{font-size:clamp(20px,4.5cqw,52px);margin:0 0 .45em}
+  .vid .sphcard p{font-size:clamp(14px,2.6cqw,28px);line-height:1.45;color:#D5E2EC}
+  .vid .sphcard .x{top:14px;right:14px;width:38px;height:38px;font-size:22px}
+}
+
+/* ===== Ordinateur (821 px et plus) ===== */
+@media (min-width:821px){
+  .wrap{max-width:1360px;padding-inline:48px}
+  .hero{grid-template-columns:minmax(0,413fr) minmax(0,1100fr);grid-template-areas:"T T" "S R" "S P";grid-template-rows:auto auto 1fr;gap:48px 4.2%;padding-block:52px 72px}
+  .hero .tagline{margin:0 0 6px;font-size:clamp(34px,5.5vw,72px);letter-spacing:-.035em;white-space:nowrap}
+  .hero .vidcol{display:contents}
+  .hero .vid{grid-area:R}
+  .hero .side{grid-area:S;display:flex;flex-direction:column;align-self:stretch;container-type:inline-size}
+  .hero h1{margin:0 0 40px;font-size:min(32px,calc((100cqw - 16px)*.1));line-height:1.12;white-space:nowrap;border-left-width:3px;padding-left:12px}
+  .sideproof{margin-top:40px}
+  .sideproof h2{margin:0 0 16px}
+  .thumbs{display:flex;flex-direction:column;gap:12px}
+  .th{padding:12px}
+  .sideproof .btn{float:none;display:flex;width:max-content;margin:18px 0 0 auto}
+  .hero .seglabel{margin-bottom:16px}
+  .seg{max-width:760px}
+  ol.steps{gap:28px;margin-top:36px}
+  .examples .wrap{padding-block:48px}
+  .examples .chips{gap:8px}
+  .examples .chips a{padding:8px 13px 8px 10px;font-size:14px;white-space:nowrap}
+  .contact .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);padding-block:32px}
+}
+@media (min-width:1200px){
+  .contact .wrap{padding-block:56px}
+}
+
+/* ===== Navigation entre les deux pages ===== */
+.sw{display:flex;gap:4px;padding:4px;background:#EEF3F6;border-radius:999px}
+.sw a{padding:9px 16px;border-radius:999px;font-weight:600;font-size:14.5px;text-decoration:none;color:var(--muted);white-space:nowrap}
+.sw a[aria-current="page"]{background:#fff;color:var(--fg);box-shadow:0 1px 4px rgba(15,26,36,.18)}
+.sw a:hover{color:var(--fg)}
+@media (max-width:640px){.sw{width:100%}.sw a{flex:1;text-align:center;padding:9px 8px;font-size:13.5px;white-space:normal;line-height:1.2}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B73B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M10 9l5 3-5 3z" fill="#0B73B8"/></svg><span>Only<span style="color:#0B73B8">Bim</span></span></a>
+  <nav class="sw" aria-label="Pages du site"><a href="/bim-ia.html">Le BIM augmenté par l'IA</a><a href="/savoir-bim.html" aria-current="page">Le savoir BIM</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <p class="tagline">Le savoir BIM <em>accessible à tous.</em></p>
+
+  <div class="vidcol">
+    <div class="vid" id="vid" role="img" aria-label="Sphère interactive des sujets BIM et Revit : passe la souris sur un point pour voir le sujet">
+      <img class="ph" alt="Amélie, spécialiste BIM et consultante Revit à Montréal" src="photo-lily.webp" width="720" height="959">
+    </div>
+  </div>
+
+  <div class="pick">
+    <div class="who">
+      <p class="seglabel">Je suis</p>
+      <div class="seg" role="tablist" aria-label="Je suis">
+        <button role="tab" id="b-part" data-a="part" aria-selected="true">Un particulier</button>
+        <button role="tab" id="b-firme" data-a="firme" aria-selected="false">Une entreprise</button>
+      </div>
+    </div>
+    <ol class="steps" id="steps"></ol>
+    <p class="fn" id="fn"></p>
+  </div>
+
+  <aside class="side">
+    <h1>Une demande Revit&nbsp;?<br>Un problème BIM&nbsp;?<br>Écris-moi, je m'en<br>occupe et je le filme</h1>
+    <div class="sideproof">
+      <h2>Déjà <span id="nbvid">30</span> tutoriels gratuits sur YouTube</h2>
+      <div class="thumbs" id="thumbs">
+        <a class="th" href="https://www.youtube.com/watch?v=WnkCH2lmFBY" target="_blank" rel="noopener"><span class="tb"><img src="https://i.ytimg.com/vi/WnkCH2lmFBY/mqdefault.jpg" alt="Créer une famille paramétrique dans Revit : élément de détail (cercle)" loading="lazy" width="320" height="180"><i class="dur">24:03</i></span><span class="ttl"><strong>Créer une famille paramétrique dans Revit : élément de détail (cercle)</strong><span class="ch">OnlyBim</span></span></a>
+        <a class="th" href="https://www.youtube.com/watch?v=kagK-v3rUSY" target="_blank" rel="noopener"><span class="tb"><img src="https://i.ytimg.com/vi/kagK-v3rUSY/mqdefault.jpg" alt="Poteaux porteurs dans Revit 2026 : créer et placer (tutoriel)" loading="lazy" width="320" height="180"><i class="dur">11:06</i></span><span class="ttl"><strong>Poteaux porteurs dans Revit 2026 : créer et placer (tutoriel)</strong><span class="ch">OnlyBim</span></span></a>
+        <a class="th" href="https://www.youtube.com/watch?v=bjsTUxyU4Dk" target="_blank" rel="noopener"><span class="tb"><img src="https://i.ytimg.com/vi/bjsTUxyU4Dk/mqdefault.jpg" alt="Semelle en gradin dans Revit : modélisation pas à pas (2024)" loading="lazy" width="320" height="180"><i class="dur">15:59</i></span><span class="ttl"><strong>Semelle en gradin dans Revit : modélisation pas à pas (2024)</strong><span class="ch">OnlyBim</span></span></a>
+        <a class="th" href="https://www.youtube.com/watch?v=8cqrxOBGRlA" target="_blank" rel="noopener"><span class="tb"><img src="https://i.ytimg.com/vi/8cqrxOBGRlA/mqdefault.jpg" alt="Fichier central Revit en 4 minutes (version courte)" loading="lazy" width="320" height="180"><i class="dur">4:25</i></span><span class="ttl"><strong>Fichier central Revit en 4 minutes (version courte)</strong><span class="ch">OnlyBim</span></span></a>
+      </div>
+      <a class="btn line" href="https://www.youtube.com/channel/UCTEBEqyBe2bzaXNAz3-7LKw" target="_blank" rel="noopener">VOIR LA CHAÎNE</a>
+    </div>
+  </aside>
+</div>
+
+<section class="examples" aria-label="Sujets déjà filmés"><div class="wrap">
+  <h2 id="exh">Déjà filmé sur ma chaîne</h2>
+  <div class="chips" id="chips">
+    <a href="https://www.youtube.com/watch?v=kagK-v3rUSY" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4" fill="#0B73B8"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>Poteaux porteurs</a><a href="https://www.youtube.com/watch?v=bjsTUxyU4Dk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4" fill="#0B73B8"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>Semelle en gradin</a><a href="https://www.youtube.com/watch?v=60UFE4fg9H4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4" fill="#0B73B8"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>Fichier central</a><a href="https://www.youtube.com/watch?v=a8ypgDrK4vI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4" fill="#0B73B8"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>Ligne de justification</a><a href="https://www.youtube.com/watch?v=WSURkrZhwvs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4" fill="#0B73B8"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>Familles paramétriques</a><a href="https://www.youtube.com/watch?v=tlafMB0ZWRY" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4" fill="#0B73B8"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>Murs structuraux</a>
+  </div>
+  <a class="all" href="/tutoriels.html">Voir tous les tutoriels →</a>
+</div></section>
+
+<section class="faq" aria-labelledby="fqh"><div class="wrap">
+  <h2 id="fqh">Questions fréquentes</h2>
+  <details><summary>Les tutoriels Revit sont-ils vraiment gratuits ?</summary><p>Oui. Tous mes tutoriels Revit sont gratuits, en français, sur ma chaîne YouTube.</p></details>
+  <details><summary>Sur quels sujets et quelles versions de Revit portent tes tutoriels ?</summary><p>Mes tutoriels portent surtout sur la structure dans Revit 2024 et 2026 : murs, poteaux, semelles, dalles, poutres, familles paramétriques et fichier central. En consultation, je travaille aussi en architecture, en mécanique, avec Dynamo, Python et l'intelligence artificielle.</p></details>
+  <details><summary>Comment fonctionne l'aide Revit en vidéo ?</summary><p>Tu me décris ton problème dans le formulaire, avec tes fichiers au besoin. Je te réponds avec une vidéo claire, que tu peux garder et revoir. Le délai est raisonnable et dépend de ton budget.</p><p>Je ne fais pas que des vidéos : selon ton besoin, je peux aussi fournir des outils BIM, comme des familles Revit, des tableaux Excel ou des scripts.</p></details>
+  <details><summary>Mes fichiers Revit restent-ils confidentiels ?</summary><p>Oui. Tes fichiers ne sont ni partagés ni utilisés dans mes vidéos publiques, et ils sont détruits 30 jours après la livraison de ta solution.</p></details>
+  <details><summary>Qui est derrière OnlyBim ?</summary><p>Je m'appelle Amélie. Je suis spécialiste BIM, avec une spécialité en structure. Je possède aussi une base de connaissances en mécanique et en architecture. Je travaille avec Revit et Dynamo, et j'utilise l'IA pour automatiser les tâches répétitives.</p><p>Je suis consultante BIM pour des firmes d'ingénierie, à distance, partout au Québec et au Canada, en français ou en anglais. J'enseigne aussi Revit : mes tutoriels gratuits sont sur YouTube et mis à jour quotidiennement.</p><p>Ton équipe veut intégrer l'IA à ses méthodes BIM ? Va voir <a href="bim-ia.html">Le BIM augmenté par l'IA</a>.</p></details>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div>
+    <h2 id="ch">Décris-moi ton problème.</h2>
+    <p id="cp">Dis-moi ce que tu essaies de faire dans Revit. Je te réponds avec la suite.</p>
+  </div>
+  <form class="f" id="form" novalidate>
+    <label for="who">Je suis<select id="who" name="je_suis"><option value="part">un particulier</option><option value="firme">une entreprise</option></select></label>
+    <label for="mail">Courriel<input id="mail" name="email" type="email" required autocomplete="email" placeholder="nom@exemple.com"></label>
+    <label for="pb">Mon problème<textarea id="pb" name="message" required placeholder="Ex. : je dois créer une famille de poteaux porteurs et je ne sais pas par où commencer."></textarea></label>
+    <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit">ENVOYER</button>
+    <div class="ok" id="ok" role="status" aria-live="polite"></div>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap">OnlyBim · onlybim.ca · <a href="/">Accueil</a> · Tutoriels Revit et BIM en français · <a href="/tutoriels.html">Tous les tutoriels</a> · <a id="pol" href="confidentialite-particulier.html">Politique de confidentialité</a></div></footer>
+
+<script>
+/* Textes : particulier au « tu », entreprise au « vous ». */
+var A={
+ part:{
+  steps:[["Tu me décris ton problème ou ta demande","Tu m'envoies tes fichiers au besoin*."],["Je te réponds","Dans un délai raisonnable, selon ton budget."],["Tu reçois la solution en vidéo","Claire, à garder et à revoir."]],
+  fn:"* Tes fichiers restent confidentiels : ils ne sont ni partagés ni utilisés dans mes vidéos publiques, et ils sont détruits 30 jours après la livraison de ta solution.",
+  pol:"confidentialite-particulier.html",
+  ch:"Décris-moi ton problème.",cp:"Dis-moi ce que tu essaies de faire dans Revit. Je te réponds avec la suite."
+ },
+ firme:{
+  steps:[["Vous m'exposez le problème ou la demande","Avec vos fichiers si nécessaire*."],["Je suggère une solution ou une stratégie","Dans un délai raisonnable, selon votre budget."],["Vous recevez vidéos, documentation ou stratégie de déploiement","Pour que vos employés puissent devenir autonomes le plus rapidement possible."]],
+  fn:"* Vos fichiers restent confidentiels : ils ne sont ni partagés ni utilisés dans mes vidéos publiques, et ils sont détruits 30 jours après la livraison de votre solution.",
+  pol:"confidentialite-entreprise.html",
+  ch:"Exposez-moi votre problème.",cp:"Décrivez la situation de votre firme. Je vous réponds avec une proposition selon votre budget et votre délai."
+ }
+};
+var cur='part';
+function $(id){return document.getElementById(id)}
+function render(){
+  var a=A[cur],fn=$('fn');
+  fn.textContent=a.fn+' ';
+  var l=document.createElement('a');l.href=a.pol;l.textContent='Lire la politique de confidentialité →';fn.appendChild(l);
+  $('pol').href=a.pol;
+  $('steps').innerHTML=a.steps.map(function(s,i){return '<li><b class="n">'+(i+1)+'</b><div><strong>'+s[0]+'</strong><span class="d">'+s[1]+'</span></div></li>'}).join('');
+  $('ch').textContent=a.ch;
+  $('cp').textContent=a.cp;
+  $('who').value=cur;
+  ['part','firme'].forEach(function(k){$('b-'+k).setAttribute('aria-selected',String(k===cur))});
+}
+function pick(k){cur=k;render()}
+['part','firme'].forEach(function(k){$('b-'+k).addEventListener('click',function(){pick(k)})});
+$('who').addEventListener('change',function(e){pick(e.target.value)});
+$('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target,ok=$('ok'),btn=f.querySelector('button[type=submit]'),firme=(cur==='firme');
+  var mail=f.mail.value.trim(),pb=f.pb.value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){ok.textContent=firme?'Veuillez entrer un courriel valide.':'Entre un courriel valide.';f.mail.focus();return}
+  if(!pb){ok.textContent=firme?'Veuillez décrire votre demande.':'Décris-moi ton problème.';f.pb.focus();return}
+  btn.disabled=true;ok.textContent='Envoi en cours…';
+  fetch('https://formspree.io/f/meagekva',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+  .then(function(r){
+    if(r.ok){f.reset();ok.textContent=firme?'Merci, votre message est bien envoyé. Je vous réponds dès que possible.':'Merci, ton message est bien envoyé. Je te réponds dès que possible.'}
+    else throw new Error('x')
+  })
+  .catch(function(){ok.textContent=firme?"L'envoi a échoué. Veuillez réessayer ou écrire à onlybim.ca@gmail.com.":"L'envoi a échoué. Réessaie ou écris à onlybim.ca@gmail.com."})
+  .then(function(){btn.disabled=false});
+});
+render();
+</script>
+
+<script>
+/* Pastilles « Déjà filmé » : 6 sujets tirés au hasard à chaque chargement. Pour en ajouter : une ligne [id, libellé court]. */
+(function(){
+var S=[["-MPN227ZYw0","Plan de construction"],["1GTCnLmUJXw","Introduction aux nomenclatures"],["I_axdFKamEA","Poutre en porte-à-faux"],["qCQc2LV4Zjk","Sièges de poutrelles"],["4dGIZkxUq6Q","Dalle sur des murs"],["hyVFFmvxIig","Semelle porteuse vs de soutènement"],["K2Pi35TEjDQ","Semelle porteuse"],["DXsTtZ1gJ4Q","Ligne de titre trop longue"],["DOTWjttnH90","Élément de détail paramétrique"],["XXU5dvdoG9I","Visibilité et formule IF"],["k4PaeYdWKkc","Formules dans une famille"],["WnkCH2lmFBY","Famille paramétrique (cercle)"],["kagK-v3rUSY","Poteaux porteurs"],["bjsTUxyU4Dk","Semelle en gradin"],["8cqrxOBGRlA","Fichier central Revit en 4 minutes"],["WSURkrZhwvs","Famille pour débutants"],["a8ypgDrK4vI","Ligne de justification"],["tlafMB0ZWRY","Murs structuraux"],["MW4TaaKUj9Y","Mur structural ou architectural"],["I-A1JfL8iwQ","Créer un mur"],["C9DzMV1-_lA","Niveaux"],["60UFE4fg9H4","Fichier central"],["2vmBNYGAow8","Détacher un modèle"],["aAkswXhFFnQ","Ouvrir un modèle existant"]];
+var box=document.getElementById('chips');if(!box)return;
+var svg='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4" fill="#0B73B8"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>';
+var a=S.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}
+box.innerHTML=a.slice(0,6).map(function(v){return '<a href="https://www.youtube.com/watch?v='+v[0]+'" target="_blank" rel="noopener">'+svg+v[1]+'</a>'}).join('');
+})();
+</script>
+<script>
+/* Miniatures : 4 tutoriels tirés au hasard à chaque chargement (au plus 1 de la série en 10 parties).
+   Pour ajouter une vidéo : ajoute une ligne [id, titre, durée] au début de la liste. */
+(function(){
+var V=[["-MPN227ZYw0", "Plan de construction dans Revit 2026 : élévation classique ou élévation de structure (tutoriel)", "13:40"], ["1GTCnLmUJXw", "Introduction aux nomenclatures dans Revit 2026 : créer une nomenclature de poteaux (tutoriel)", "7:26"], ["I_axdFKamEA", "Poutre en porte-à-faux dans Revit 2026 : prolonger les poutres et modifier la jonction (tutoriel)", "6:19"], ["qCQc2LV4Zjk", "Sièges de poutrelles dans Revit 2026 : décalage en Z et poutres d'acier en pente (tutoriel)", "10:24"], ["4dGIZkxUq6Q", "Dalle dans Revit 2026 : créer un sol (dalle) sur des murs, version simplifiée (tutoriel)", "10:41"], ["hyVFFmvxIig", "Revit : semelle porteuse vs semelle de soutènement, la différence en détail (partie 2)", "5:37"], ["K2Pi35TEjDQ", "Revit : une semelle porteuse pour ton mur porteur, pas une semelle de soutènement", "7:46"], ["DXsTtZ1gJ4Q", "Revit : Ligne de titre trop longue ? Voici comment l'arrêter automatiquement à la fin du texte", "24:55"], ["fEUH8FxU5MU", "Revit : créer un élément de détail paramétrique – 7/10 : formules complexes et positionnement", "25:43"], ["Oghh48705XI", "Revit : créer un élément de détail paramétrique – 6/10 : modifier la famille (IF, AND, NOT)", "24:34"], ["46eiBr5la9s", "Revit : créer un élément de détail paramétrique – 5/10 : formules conditionnelles (AND, NOT)", "15:54"], ["aYplEtiGFG8", "Revit : créer un élément de détail paramétrique – 4/10 : formules simples et calcul des dimensions", "19:49"], ["mm1MucUQOxM", "Revit : créer un élément de détail paramétrique – 3/10 : association des paramètres d'occurrence", "12:46"], ["AVKebrJw89U", "Revit : créer un élément de détail paramétrique – 2/10 : paramètres de visibilité et de dimensions", "11:11"], ["DOTWjttnH90", "Revit : créer un élément de détail paramétrique – 1/10 : créer la famille", "10:14"], ["XXU5dvdoG9I", "Paramètre de visibilité et formule IF dans Revit : famille", "21:04"], ["k4PaeYdWKkc", "Formules dans une famille Revit : paramètres et calculs", "18:17"], ["WnkCH2lmFBY", "Créer une famille paramétrique dans Revit : élément de détail (cercle)", "24:03"], ["kagK-v3rUSY", "Poteaux porteurs dans Revit 2026 : créer et placer (tutoriel)", "11:06"], ["bjsTUxyU4Dk", "Semelle en gradin dans Revit : modélisation pas à pas (2024)", "15:59"], ["8cqrxOBGRlA", "Fichier central Revit en 4 minutes (version courte)", "4:25"], ["WSURkrZhwvs", "Famille Revit paramétrique : élément de détail pour débutants (2024)", "35:49"], ["a8ypgDrK4vI", "Ligne de justification des murs dans Revit : comment ça marche ?", "14:21"], ["tlafMB0ZWRY", "Murs structuraux dans Revit : visibilité selon la discipline", "7:43"], ["MW4TaaKUj9Y", "Mur structural ou architectural dans Revit : quelle différence ?", "4:26"], ["I-A1JfL8iwQ", "Créer un mur dans Revit : tutoriel pour débutants (2024)", "14:15"], ["C9DzMV1-_lA", "Créer et copier des niveaux dans Revit : tutoriel (2024)", "7:56"], ["60UFE4fg9H4", "Créer un fichier central dans Revit : tutoriel complet (Revit 2024)", "13:20"], ["2vmBNYGAow8", "Détacher un modèle Revit (maquette détachée) : tutoriel 2024", "6:26"], ["aAkswXhFFnQ", "Ouvrir un modèle Revit existant : tutoriel 2024", "7:40"]];
+var box=document.getElementById('thumbs');if(!box)return;
+document.getElementById('nbvid').textContent=V.length;
+var a=V.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}
+var pick=[],serie=false;
+for(var k=0;k<a.length&&pick.length<4;k++){var s=/\/10 :/.test(a[k][1]);if(s&&serie)continue;if(s)serie=true;pick.push(a[k])}
+function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+box.innerHTML=pick.map(function(v){
+  var lo='https://i.ytimg.com/vi/'+v[0]+'/mqdefault.jpg';
+  return '<a class="th" href="https://www.youtube.com/watch?v='+v[0]+'" target="_blank" rel="noopener"><span class="tb">'+
+    '<img src="https://i.ytimg.com/vi/'+v[0]+'/maxresdefault.jpg" alt="'+esc(v[1])+'" width="1280" height="720" data-lo="'+lo+'">'+
+    '<i class="dur">'+v[2]+'</i></span><span class="ttl"><strong>'+esc(v[1])+'</strong><span class="ch">OnlyBim</span></span></a>'}).join('');
+/* si YouTube n'a pas la grande image, il renvoie une petite image grise : on prend alors la moyenne */
+[].forEach.call(box.querySelectorAll('img'),function(im){
+  function fix(){if(im.naturalWidth<200&&im.src!==im.dataset.lo)im.src=im.dataset.lo}
+  im.addEventListener('load',fix);im.addEventListener('error',function(){if(im.src!==im.dataset.lo)im.src=im.dataset.lo});if(im.complete)fix()});
+})();
+</script>
+<script>
+/* Sphère « Réseau » dans le rectangle : sujets BIM posés sur les nœuds, onde au survol, rotation très lente */
+(function(){
+var vid=document.getElementById('vid');if(!vid)return;
+var cv=document.createElement('canvas');cv.className='sph';vid.appendChild(cv);
+var c=cv.getContext('2d'),PI=Math.PI,FONT='Inter,system-ui,sans-serif',reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,dpr=Math.min(window.devicePixelRatio||1,2);
+var WORDS=["Semelle en gradin","Fichier central","Famille paramétrique","Élément de détail","Niveaux","Mur simple","Murs structuraux","Maquette détachée","Maquette existante","Ligne de justification","Formules","Revit 2026","BIM","Texte"];
+var CAT=['st','ma','fa','fa','ma','st','st','ma','ma','lo','fa','lo','lo','lo'];
+/* textes affichés quand on clique sur un mot (brouillons à valider) */
+var TXT={
+"Semelle en gradin":"Une semelle en gradin suit un terrain en pente. Revit ne la fait pas tout seul : il faut la construire morceau par morceau, à la bonne hauteur. Je te montre ma méthode dans un tutoriel.",
+"Fichier central":"Pour travailler à plusieurs sur le même modèle, Revit utilise un fichier central et des copies locales. Chacun travaille dans sa copie et synchronise. La règle d'or : on ne travaille jamais directement dans le central.",
+"Famille paramétrique":"Une famille paramétrique change de forme quand tu changes ses paramètres : largeur, hauteur, nombre… Les possibilités sont infinies et leur développement est en constante évolution.",
+"Élément de détail":"Un élément de détail ne se voit que dans la vue où tu le places. Parfait pour les détails de construction en 2D : il n'alourdit pas le modèle 3D.",
+"Niveaux":"Les niveaux, c'est la colonne vertébrale du projet : murs, dalles et poteaux s'y accrochent. Revit a besoin de niveaux réels pour pouvoir y attacher les éléments de modélisation et créer les vues en plan qui s'y rattachent.",
+"Mur simple":"Avant de modéliser un mur, demande-toi si ton modèle contient toutes les informations nécessaires à sa modélisation. Sinon, il faudra les créer. Revit, c'est l'employé. Toi, tu es le donneur d'ouvrage.",
+"Murs structuraux":"Un mur peut être architectural ou structurel. Coche « Structurel » et Revit le traite comme un élément porteur : il fait partie du modèle de structure et peut recevoir une fondation.",
+"Maquette détachée":"Détacher une maquette du fichier central, c'est en faire une copie indépendante. Pratique pour tester une idée ou envoyer un modèle sans toucher au projet de l'équipe.",
+"Maquette existante":"Tu reprends la maquette de quelqu'un d'autre ? Avant de modéliser, fais le tour : niveaux, quadrillages, gabarits de vue, phases. Dix minutes de vérification t'évitent des heures de correction.",
+"Ligne de justification":"La ligne de justification décide de quel côté ton mur s'agrandit ou rapetisse quand tu changes son épaisseur : axe, face extérieure, face du noyau… Mal choisie, et ton mur est décalé du mauvais côté.",
+"Formules":"Dans une famille, les paramètres peuvent se calculer entre eux : une longueur égale à deux fois la largeur, un nombre d'éléments selon la longueur… C'est là que tes familles deviennent vraiment intelligentes.",
+"Revit 2026":"Les nouveaux tutoriels sont faits dans Revit 2026. Les méthodes marchent presque toujours dans les versions précédentes, mais pas les fichiers : on ne peut pas ouvrir un modèle dans une version plus ancienne.",
+"BIM":"Le BIM, ce n'est pas un logiciel : c'est une façon de travailler. Revit n'est qu'un des outils à son service. Le BIM, c'est une méthode.",
+"Texte":"Les notes textuelles devraient être utilisées le moins souvent possible. Les bonnes pratiques du BIM font la différence entre une maquette de qualité et un travail d'entrée de gamme."};
+var COL={st:'118,168,208',fa:'128,184,172',ma:'158,148,200',lo:'208,176,140'};
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function dep(z){return clamp((z+1)/2,0,1)}
+function fib(n){var a=[],i;for(i=0;i<n;i++){var y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),t=i*2.399963;a.push([Math.cos(t)*r,y,Math.sin(t)*r])}return a}
+function mul(a,b){var r=[],i,j;for(i=0;i<3;i++)for(j=0;j<3;j++)r[i*3+j]=a[i*3]*b[j]+a[i*3+1]*b[3+j]+a[i*3+2]*b[6+j];return r}
+function rY(t){var k=Math.cos(t),s=Math.sin(t);return [k,0,s,0,1,0,-s,0,k]}
+function rX(t){var k=Math.cos(t),s=Math.sin(t);return [1,0,0,0,k,-s,0,s,k]}
+/* rotation d'angle a autour d'un axe (ux,uy,0) de l'écran : (1,0) = vers le bas, (0,1) = vers la droite */
+function rA(ux,uy,a){var k=Math.cos(a),s=Math.sin(a),v=1-k;return [k+ux*ux*v,ux*uy*v,uy*s,ux*uy*v,k+uy*uy*v,-ux*s,-uy*s,ux*s,k]}
+/* garde la matrice parfaitement droite malgré les petites erreurs de calcul */
+function ortho(m){var a=[m[0],m[1],m[2]],b=[m[3],m[4],m[5]],l=Math.hypot(a[0],a[1],a[2]);a=[a[0]/l,a[1]/l,a[2]/l];var d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2];b=[b[0]-d*a[0],b[1]-d*a[1],b[2]-d*a[2]];l=Math.hypot(b[0],b[1],b[2]);b=[b[0]/l,b[1]/l,b[2]/l];var c=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];return a.concat(b,c)}
+function spr(rgb,soft){var e=document.createElement('canvas');e.width=e.height=soft?128:64;var h=e.width/2,x=e.getContext('2d'),g=x.createRadialGradient(h,h,0,h,h,h);
+  if(soft){g.addColorStop(0,'rgba('+rgb+',.9)');g.addColorStop(.18,'rgba('+rgb+',.5)');g.addColorStop(.45,'rgba('+rgb+',.16)');g.addColorStop(.75,'rgba('+rgb+',.04)');g.addColorStop(1,'rgba('+rgb+',0)')}
+  else{g.addColorStop(0,'rgba('+rgb+',1)');g.addColorStop(.25,'rgba('+rgb+',.5)');g.addColorStop(1,'rgba('+rgb+',0)')}
+  x.fillStyle=g;x.fillRect(0,0,e.width,e.width);return e}
+var WHITE=spr('225,242,255'),SPR={};for(var k in COL)SPR[k]=spr(COL[k],true);
+/* vagues : dégradé de la couleur du sujet vers celle d'une catégorie voisine, selon la distance parcourue */
+var WC={st:[60,140,235],fa:[30,205,160],ma:[150,100,245],lo:[245,160,70]},WNEXT={st:'lo',fa:'ma',ma:'fa',lo:'st'},SC={};
+function wcol(cat,an){var a=WC[cat],b=WC[WNEXT[cat]],k=clamp(an/1.7,0,1);return [0,1,2].map(function(i){return Math.round((a[i]+(b[i]-a[i])*k)/6)*6}).join(',')}
+function sprC(s){return SC[s]||(SC[s]=spr(s,true))}
+function dot(s,x,y,r,a){c.globalAlpha=clamp(a,0,1);c.drawImage(s,x-r,y-r,r*2,r*2);c.globalAlpha=1}
+function glow(s,x,y,a,size,rgb,align){c.font='600 '+size+'px '+FONT;c.textAlign=align||'left';c.shadowColor='rgba('+rgb+','+clamp(a,0,1).toFixed(2)+')';c.shadowBlur=10;c.fillStyle='rgba(255,255,255,'+clamp(a,0,1).toFixed(2)+')';c.fillText(s,x,y);c.shadowBlur=0;c.shadowColor='transparent';c.textAlign='left'}
+function side(s,x,y,a,size,gap,rgb){c.font='600 '+size+'px '+FONT;var w=c.measureText(s).width;if(W<460||x+gap+w>W-6)glow(s,x-gap,y,a,size,rgb,'right');else glow(s,x+gap,y,a,size,rgb)}
+
+var W=0,H=0,R=0,cx=0,cy=0,t=0,vis=false,M=[1,0,0,0,1,0,0,0,1],wx=0,wy=.07,vx=0,vy=0,lt=0,dirX=1,dirY=0,drag=false,lx=0,ly=0,mv=0,hv=null,waves=[];
+function P(x,y,z){var X=M[0]*x+M[1]*y+M[2]*z,Y=M[3]*x+M[4]*y+M[5]*z,Z=M[6]*x+M[7]*y+M[8]*z,p=1/(1-Z*.14);return {x:cx+R*X*p,y:cy-R*Y*p,z:Z}}
+function size(){var r=vid.getBoundingClientRect();W=r.width;H=r.height;R=Math.min(H*(W<460?.36:.43),W*(W<460?.3:.245));cx=W<460?W-R*1.12-W*.1:W*.67;cy=H*.5;vid.style.setProperty('--sx',cx+'px');vid.style.setProperty('--sr',R+'px');cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0)}
+new ResizeObserver(size).observe(vid);size();
+new IntersectionObserver(function(e){vis=e[0].isIntersecting},{threshold:0}).observe(vid);
+
+/* réseau : à chaque chargement, une des deux sphères est tirée au hasard (sphère maillée ou sphère de cercles), puis sa variante.
+   Le rendu, lui, ne change pas. DOT[i] dit si le point i est dessiné (et peut recevoir un sujet).
+   Pour forcer un maillage (tests) : onlybim.ca/?maillage=ico4 (voir la liste MAILLAGES ci-dessous)
+   ou une sphère de cercles précise : onlybim.ca/?maillage=cercles-123456 (le numéro s'affiche dans data-maillage) */
+var N=[],ED=[],E={},DOT=[],MAILLAGE='',DETAIL='';
+(function(){
+var f=(1+Math.sqrt(5))/2,map={};
+function id(p){var l=Math.hypot(p[0],p[1],p[2]);p=[p[0]/l,p[1]/l,p[2]/l];var k=p.map(function(x){return Math.round(x*1e4)||0}).join(',');if(!(k in map)){map[k]=N.length;N.push(p)}return map[k]}
+function link(a,b){if(a===b)return;var k=a<b?a+'_'+b:b+'_'+a;if(!E[k]){E[k]=1;ED.push([a,b])}}
+/* géodésique : chaque face triangulaire découpée en n x n */
+function geo(V,F,n){F.forEach(function(fc){var A=V[fc[0]],B=V[fc[1]],C=V[fc[2]],g={},i,j;
+ for(i=0;i<=n;i++)for(j=0;j<=n-i;j++)g[i+','+j]=id([0,1,2].map(function(c){return (i*A[c]+j*B[c]+(n-i-j)*C[c])/n}));
+ for(i=0;i<n;i++)for(j=0;j<n-i;j++){link(g[i+','+j],g[(i+1)+','+j]);link(g[i+','+j],g[i+','+(j+1)]);link(g[(i+1)+','+j],g[i+','+(j+1)])}})}
+/* parallèles et méridiens : 'off' = anneaux décalés (triangles), 'diag' = diagonales alternées, 'grille' = quadrillage */
+function rings(L,M,mode){var top=id([0,1,0]),bot=id([0,-1,0]),g={},k,m;
+ for(k=1;k<L;k++){var la=PI*k/L,o=(mode==='off'&&k%2===0)?.5:0;for(m=0;m<M;m++){var th=2*PI*(m+o)/M;g[k+'_'+m]=id([Math.cos(th)*Math.sin(la),Math.cos(la),Math.sin(th)*Math.sin(la)])}}
+ function q(k,m){return g[k+'_'+(((m%M)+M)%M)]}
+ for(m=0;m<M;m++){link(top,q(1,m));link(bot,q(L-1,m));
+  for(k=1;k<L;k++){link(q(k,m),q(k,m+1));
+   if(k<L-1){link(q(k,m),q(k+1,m));
+    if(mode==='off')link(q(k,m),k%2===1?q(k+1,m-1):q(k+1,m+1));
+    if(mode==='diag'){if((m+k)%2===0)link(q(k,m),q(k+1,m+1));else link(q(k,m+1),q(k+1,m))}}}}}
+/* cube gonflé en sphère : un quadrillage n x n sur chacune des 6 faces */
+function cube(n){for(var a=0;a<3;a++)[-1,1].forEach(function(s){var u=(a+1)%3,w=(a+2)%3,g={},i,j;
+ for(i=0;i<=n;i++)for(j=0;j<=n;j++){var p=[0,0,0];p[a]=s;p[u]=Math.tan(PI/4*(-1+2*i/n));p[w]=Math.tan(PI/4*(-1+2*j/n));g[i+','+j]=id(p)}
+ for(i=0;i<=n;i++)for(j=0;j<=n;j++){if(i<n)link(g[i+','+j],g[(i+1)+','+j]);if(j<n)link(g[i+','+j],g[i+','+(j+1)])}})}
+var IV=[[-1,f,0],[1,f,0],[-1,-f,0],[1,-f,0],[0,-1,f],[0,1,f],[0,-1,-f],[0,1,-f],[f,0,-1],[f,0,1],[-f,0,-1],[-f,0,1]],
+IF=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]],
+OV=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],OF=[[0,2,4],[2,1,4],[1,3,4],[3,0,4],[2,0,5],[1,2,5],[3,1,5],[0,3,5]];
+/* sphère de cercles : des cercles parallèles autour des axes de symétrie ; les points sont aux croisements */
+function cr(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+function nz(v){var l=Math.hypot(v[0],v[1],v[2]);return [v[0]/l,v[1]/l,v[2]/l]}
+function uniqAx(L){var o=[];L.map(nz).forEach(function(p){if(!o.some(function(q){return Math.abs(Math.abs(q[0]*p[0]+q[1]*p[1]+q[2]*p[2])-1)<1e-6}))o.push(p)});return o}
+var LASTCI=[];
+function circles(fams,step,start,ext,great){var CI=[],dm=[];
+ function circ(a,th){var ref=Math.abs(a[0])<.9?[1,0,0]:[0,1,0],t=nz(cr(a,ref)),u=cr(a,t),c0=Math.cos(th),s0=Math.sin(th),n=Math.max(24,Math.round(96*s0)),first=-1,prev=-1,i;
+  for(i=0;i<n;i++){var w=2*PI*i/n,cw=Math.cos(w),sw=Math.sin(w),k=N.length;N.push([c0*a[0]+s0*(cw*t[0]+sw*u[0]),c0*a[1]+s0*(cw*t[1]+sw*u[1]),c0*a[2]+s0*(cw*t[2]+sw*u[2])]);DOT[k]=false;if(prev>=0)link(prev,k);else first=k;prev=k}
+  link(prev,first);CI.push([a,c0])}
+ fams.forEach(function(axes){axes.forEach(function(ax){[1,-1].forEach(function(sg){var a=[ax[0]*sg,ax[1]*sg,ax[2]*sg];for(var th=start;th<=ext+1e-6;th+=step){if(Math.abs(th-90)<1e-6&&sg<0)continue;circ(a,th*PI/180)}})})});
+ great.forEach(function(ax){circ(ax,PI/2)});
+ /* croisements de deux cercles : p.a = cos(t1), p.b = cos(t2), |p| = 1 */
+ for(var i=0;i<CI.length;i++)for(var j=i+1;j<CI.length;j++){var A=CI[i][0],B=CI[j][0],d=A[0]*B[0]+A[1]*B[1]+A[2]*B[2];if(Math.abs(d)>.9999)continue;
+  var c1=CI[i][1],c2=CI[j][1],D=1-d*d,x=(c1-c2*d)/D,y=(c2-c1*d)/D,z2=(1-(x*x+y*y+2*x*y*d))/D;if(z2<-1e-6)continue;if(z2<0)z2=0;/* cercles tangents : traités pareil partout, malgré les arrondis */var C=cr(A,B);
+  [Math.sqrt(z2),-Math.sqrt(z2)].forEach(function(z){dm.push(nz([x*A[0]+y*B[0]+z*C[0],x*A[1]+y*B[1]+z*C[1],x*A[2]+y*B[2]+z*C[2]]))})}
+ /* croisements trop proches (cercles presque tangents) : regroupés, et on garde le centre du groupe (garde la symétrie) */
+ var par=dm.map(function(_,i){return i}),cell={},T=.045;
+ function fd(i){while(par[i]!==i){par[i]=par[par[i]];i=par[i]}return i}
+ function ck(p,dx,dy,dz){return (Math.floor(p[0]/T)+dx)+','+(Math.floor(p[1]/T)+dy)+','+(Math.floor(p[2]/T)+dz)}
+ dm.forEach(function(p,i){for(var dx=-1;dx<2;dx++)for(var dy=-1;dy<2;dy++)for(var dz=-1;dz<2;dz++)(cell[ck(p,dx,dy,dz)]||[]).forEach(function(j){var o=dm[j];if(Math.hypot(o[0]-p[0],o[1]-p[1],o[2]-p[2])<T){var a=fd(i),b=fd(j);if(a!==b)par[a]=b}});var k0=ck(p,0,0,0);(cell[k0]=cell[k0]||[]).push(i)});
+ var G={};dm.forEach(function(p,i){var r=fd(i),g=G[r]=G[r]||[0,0,0];g[0]+=p[0];g[1]+=p[1];g[2]+=p[2]});
+ for(var r in G){var k=N.length;N.push(nz(G[r]));DOT[k]=true}
+ LASTCI=CI}
+/* au-delà d'environ LIM points, on retire des groupes entiers de points symétriques (jamais un point seul) :
+   d'abord on garde les croisements où se rencontrent le plus de cercles, puis les groupes les plus éloignés des points déjà gardés */
+function thin(KA,LIM){var P=[],i;for(i=0;i<N.length;i++)if(DOT[i])P.push(i);if(P.length<=LIM)return;
+ var cls=[];
+ P.forEach(function(i){var p=N[i],v=KA.map(function(a){return Math.abs(a[0]*p[0]+a[1]*p[1]+a[2]*p[2])}).sort(function(x,y){return x-y}),m=0,k,j;
+  LASTCI.forEach(function(c){if(Math.abs(c[0][0]*p[0]+c[0][1]*p[1]+c[0][2]*p[2]-c[1])<2e-3)m++});
+  for(k=0;k<cls.length;k++){var C=cls[k],ok=true;for(j=0;j<v.length;j++)if(Math.abs(C.v[j]-v[j])>2e-3){ok=false;break}if(ok){C.pts.push(i);if(m>C.m)C.m=m;return}}
+  cls.push({v:v,pts:[i],m:m})});
+ cls.sort(function(a,b){return b.m-a.m||a.pts.length-b.pts.length});
+ var kept=[],tot=0,md=cls.map(function(){return 9});
+ function add(C){C.in=true;tot+=C.pts.length;C.pts.forEach(function(i){kept.push(i);var a=N[i];cls.forEach(function(D,k){if(D.in)return;var b=N[D.pts[0]],d=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);if(d<md[k])md[k]=d})})}
+ add(cls[0]);
+ for(;;){var bi=-1,bs=-1;cls.forEach(function(C,k){if(C.in||tot+C.pts.length>LIM*1.06)return;var sc=md[k]+C.m*.05;if(sc>bs){bs=sc;bi=k}});if(bi<0)break;add(cls[bi])}
+ P.forEach(function(i){DOT[i]=false});kept.forEach(function(i){DOT[i]=true})}
+var CF=uniqAx([[1,0,0],[0,1,0],[0,0,1]]),CS=uniqAx([[1,1,1],[1,1,-1],[1,-1,1],[-1,1,1]]),CA=uniqAx([[1,1,0],[1,-1,0],[1,0,1],[1,0,-1],[0,1,1],[0,1,-1]]),
+ I5=uniqAx(IV),I3=uniqAx((function(){var o=[],a,b,c;for(a=-1;a<2;a+=2)for(b=-1;b<2;b+=2)for(c=-1;c<2;c+=2)o.push([a,b,c]);for(a=-1;a<2;a+=2)for(b=-1;b<2;b+=2)o.push([0,a*f,b/f],[a*f,b/f,0],[b/f,0,a*f]);return o})()),
+ I2=uniqAx((function(){var o=[[1,0,0],[0,1,0],[0,0,1]],a,b,c;for(a=-1;a<2;a+=2)for(b=-1;b<2;b+=2)for(c=-1;c<2;c+=2){var p=[a*f,b,c/f];o.push(p,[p[2],p[0],p[1]],[p[1],p[2],p[0]])}return o})());
+/* les maillages possibles : d'abord une des deux sphères (60 % maillée, 40 % cercles), puis une famille, puis une variante */
+var MAILLEE={
+ ico:{ico3:function(){geo(IV,IF,3)},ico4:function(){geo(IV,IF,4)},ico5:function(){geo(IV,IF,5)}},
+ octa:{octa5:function(){geo(OV,OF,5)},octa6:function(){geo(OV,OF,6)},octa7:function(){geo(OV,OF,7)}},
+ anneaux:{anneaux8:function(){rings(8,14,'off')},anneaux10:function(){rings(10,18,'off')},anneaux12:function(){rings(12,22,'off')}},
+ diag:{diag8:function(){rings(8,12,'diag')},diag10:function(){rings(10,16,'diag')},diag12:function(){rings(12,20,'diag')}},
+ grille:{grille8:function(){rings(8,16,'grille')},grille10:function(){rings(10,20,'grille')}},
+ cube:{cube5:function(){cube(5)},cube6:function(){cube(6)},cube7:function(){cube(7)}}},
+CERCLES={
+ cercles:{cercles10:function(){circles([CF,CS],10,10,40,CA);thin(CF,500)},cercles15:function(){circles([CF,CS],15,15,45,CA);thin(CF,500)},cerclesico:function(){circles([I5,I3],12,12,24,I2);thin(I5,500)}}};
+/* sphère de cercles aux réglages tirés au hasard (comme si on bougeait les curseurs) ; le même numéro redonne toujours la même sphère */
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+function reset(){N.length=0;ED.length=0;DOT.length=0;E={};map={}}
+function randomCircles(seed){var R=rng(seed),k;
+ for(k=0;k<60;k++){
+  var ico=R()<.4,G=ico?[I5,I3,I2]:[CF,CS,CA],nm=ico?['5 branches','3 branches','2 branches']:['faces','sommets','arêtes'],fams=[],fn=[];
+  if(R()<.8){fams.push(G[0]);fn.push(nm[0])}
+  if(R()<.7){fams.push(G[1]);fn.push(nm[1])}
+  if(R()<(ico?.15:.3)){fams.push(G[2]);fn.push(nm[2])}
+  if(!fams.length){fams.push(G[0]);fn.push(nm[0])}
+  var step=Math.round((ico?10:8)+R()*(ico?10:12)),ext=Math.round(20+R()*40),off=R()<.5?0:Math.round(R()*9)/10,start=step*(1-off),gc=R()<(ico?.4:.6);
+  if(start<1)start=step;
+  /* nombre de cercles avant de construire : ni trop vide, ni trop chargé */
+  var per=0,th;for(th=start;th<=ext+1e-6;th+=step)per++;
+  var nc=0;fams.forEach(function(a){nc+=a.length*2*per});if(gc)nc+=G[2].length;
+  if(nc<22||nc>100)continue;
+  reset();circles(fams,step,start,ext,gc?G[2]:[]);thin(G[0],500);
+  var nd=0;for(var i=0;i<DOT.length;i++)if(DOT[i])nd++;
+  if(nd<120||nd>1100)continue;
+  DETAIL=(ico?'icosaèdre':'cube')+' · '+fn.join(' + ')+' · '+step+'° · étendue '+ext+'°'+(off?' · décalage '+off:'')+(gc?' · grands cercles':'');
+  return true}
+ reset();circles([CF,CS],10,10,40,CA);thin(CF,500);DETAIL='cube · faces + sommets · 10° · étendue 40° · grands cercles';return false}
+var MAILLAGES={};[MAILLEE,CERCLES].forEach(function(S){for(var k in S)MAILLAGES[k]=S[k]});
+var all={},fam,key;for(fam in MAILLAGES)for(key in MAILLAGES[fam])all[key]=MAILLAGES[fam][key];
+var force=null;try{force=new URLSearchParams(location.search).get('maillage')}catch(_){}
+var fm=force&&/^cercles-(\d+)$/.exec(force);
+if(fm){MAILLAGE=force;randomCircles(+fm[1])}
+else if(force&&all[force]){MAILLAGE=force;all[MAILLAGE]()}
+else if(Math.random()<.6){var fs=Object.keys(MAILLEE),fk=fs[Math.floor(Math.random()*fs.length)],ks=Object.keys(MAILLEE[fk]);MAILLAGE=ks[Math.floor(Math.random()*ks.length)];all[MAILLAGE]()}
+else{var sd=Math.floor(Math.random()*1e6);MAILLAGE='cercles-'+sd;randomCircles(sd)}
+for(var i=0;i<N.length;i++)if(DOT[i]===undefined)DOT[i]=true;
+/* filet de sécurité : assez de points pour les sujets, et bien plus que 12 arêtes ; au plus environ 500 points (voir thin) */
+var nd=DOT.filter(Boolean).length;
+if(nd<60||ED.length<120){N.length=0;ED.length=0;DOT.length=0;E={};map={};MAILLAGE='ico4';geo(IV,IF,4);for(i=0;i<N.length;i++)DOT[i]=true}
+vid.setAttribute('data-maillage',MAILLAGE);if(DETAIL)vid.setAttribute('data-reglages',DETAIL);
+})();
+/* les sujets (WORDS), posés sur les nœuds les plus proches de points bien répartis */
+var used={},TOP=fib(WORDS.length).map(function(p,k){var bi=0,bd=9;N.forEach(function(n,i){if(used[i]||!DOT[i])return;var d=Math.pow(n[0]-p[0],2)+Math.pow(n[1]-p[1],2)+Math.pow(n[2]-p[2],2);if(d<bd){bd=d;bi=i}});used[bi]=1;return {i:bi,w:WORDS[k],cat:CAT[k],p:N[bi],ph:Math.random()*6.28,per:32+Math.random()*14,hv:0,ct:undefined}});
+
+/* tous les points de la sphère sont affichés (garde la symétrie). ISTOP[i] = ce point porte un texte (dessiné un peu plus gros). */
+var ISTOP={};
+TOP.forEach(function(o){ISTOP[o.i]=1});
+
+/* ouverture au clic : la boule grossit sans se déformer (tous les points s'éloignent du centre de la même façon) */
+var KX=N.map(function(){return 1}),op=0,opT=0,cur0=null;
+/* cellulaire (pas de survol) : quand un sujet arrive à l'avant de la boule, sa vague part toute seule.
+   Au plus 2 vagues à la fois, au moins 1,5 s entre deux départs ; le sujet doit repasser derrière avant de relancer. */
+var AUTO=window.matchMedia('(hover: none)').matches,lastAuto=-9;
+TOP.forEach(function(o){o.arm=true});
+/* carte de texte qui apparaît au centre de la boule ouverte */
+var card=document.createElement('div');card.className='sphcard';card.setAttribute('role','dialog');card.setAttribute('aria-live','polite');
+card.innerHTML='<button class="x" type="button" aria-label="Fermer">&times;</button><h3></h3><p></p><a class="go" target="_blank" rel="noopener">Voir le tutoriel &rarr;</a>';
+/* liens directs vers une vidéo : VIDEO["Mot"]="https://www.youtube.com/watch?v=..." ; sans lien, le bouton ouvre une recherche du sujet dans la chaîne */
+var VIDEO={"Texte":"https://www.youtube.com/watch?v=DXsTtZ1gJ4Q","Semelle en gradin":"https://www.youtube.com/watch?v=bjsTUxyU4Dk","Fichier central":"https://www.youtube.com/watch?v=8cqrxOBGRlA","Famille paramétrique":"https://www.youtube.com/watch?v=WSURkrZhwvs","Élément de détail":"https://www.youtube.com/watch?v=DOTWjttnH90","Niveaux":"https://www.youtube.com/watch?v=C9DzMV1-_lA","Mur simple":"https://www.youtube.com/watch?v=I-A1JfL8iwQ","Murs structuraux":"https://www.youtube.com/watch?v=tlafMB0ZWRY","Maquette détachée":"https://www.youtube.com/watch?v=2vmBNYGAow8","Maquette existante":"https://www.youtube.com/watch?v=aAkswXhFFnQ","Ligne de justification":"https://www.youtube.com/watch?v=a8ypgDrK4vI","Formules":"https://www.youtube.com/watch?v=k4PaeYdWKkc","Revit 2026":"https://www.youtube.com/channel/UCTEBEqyBe2bzaXNAz3-7LKw"},CHAN='https://www.youtube.com/channel/UCTEBEqyBe2bzaXNAz3-7LKw';vid.appendChild(card);
+card.addEventListener('pointerdown',function(e){e.stopPropagation()});
+card.querySelector('.x').addEventListener('click',function(e){e.stopPropagation();closeT()});
+function openT(o){if(!o)return;cur0=o;opT=1;hv=null;waves=[];card.querySelector('h3').textContent=o.w;card.querySelector('p').textContent=TXT[o.w]||'';card.querySelector('.go').href=VIDEO[o.w]||(CHAN+'/search?query='+encodeURIComponent(o.w));card.style.setProperty('--cc','rgb('+COL[o.cat]+')');vid.classList.add('open')}
+function closeT(){opT=0;vid.classList.remove('open')}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&opT)closeT()});
+function trig(o){if(!o||(o.ct!==undefined&&t-o.ct<7))return;o.ct=t;waves.push({c:o.p,cat:o.cat,t0:t})}
+function near(x,y){var b=null,bd=24;TOP.forEach(function(o){if(!o.q||o.q.z<.05)return;var d=Math.hypot(o.q.x-x,o.q.y-y);if(d<bd){bd=d;b=o}});return b}
+
+function frame(ms){
+  frame.dt=frame.p?Math.min((ms-frame.p)/1000,.05):0;frame.p=ms;var dt=frame.dt;
+  if(vis){
+    op+=(opT-op)*Math.min(1,dt*(reduce?60:1.9));if(Math.abs(opT-op)<.002)op=opT;var EX=op*op*(3-2*op),FA=1-.3*Math.pow(clamp((EX-.15)/.85,0,1),1.2),TF=1-EX;
+    t+=dt;
+    /* la boule continue de tourner lentement dans la direction où on l'a lancée (bas, gauche, diagonale…) ; après un lancer rapide, elle ralentit tout en douceur */
+    if(!drag&&dt){var sp=reduce?0:(.07-.055*EX),kk=1-Math.exp(-1.1*dt);wx+=(dirY*sp-wx)*kk;wy+=(dirX*sp-wy)*kk;var w=Math.hypot(wx,wy);if(w>1e-6)M=ortho(mul(rA(wx/w,wy/w,w*dt),M))}
+    c.globalAlpha=1;c.globalCompositeOperation='source-over';c.clearRect(0,0,W,H);
+    /* ouverte, la boule glisse au centre du rectangle et grossit juste assez pour en couvrir les quatre coins */
+    var SF=1+EX*(Math.hypot(W/2,H/2)*1.12/R-1),ox=cx+(W/2-cx)*EX,oy=cy+(H/2-cy)*EX;
+    var q=N.map(function(p,i){var r=P(p[0],p[1],p[2]);if(EX){r.x=ox+(r.x-cx)*SF*KX[i];r.y=oy+(r.y-cy)*SF*KX[i]}return r});
+    ED.forEach(function(e){var a=q[e[0]],b=q[e[1]],d=Math.pow(dep((a.z+b.z)/2),2.4);c.strokeStyle='rgba(255,255,255,'+((.02+.2*d)*FA).toFixed(3)+')';c.lineWidth=.7;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()});
+    q.forEach(function(p,i){if(!DOT[i])return;var d=dep(p.z),e=Math.pow(d,2.4);var tx=ISTOP[i];c.fillStyle='rgba(255,255,255,'+((.06+.55*e)*(tx?1:.6)*FA).toFixed(2)+')';c.beginPath();c.arc(p.x,p.y,tx?.85+1.4*d:.55+.9*d,0,7);c.fill()});
+    if(AUTO||W<460)TOP.forEach(function(o){var z=q[o.i].z;
+      if(z<.2)o.arm=true;
+      else if(o.arm&&z>.55&&o.pz!==undefined&&z<=o.pz&&!drag&&!opT&&t-lastAuto>1.5&&waves.length<2){trig(o);if(o.ct===t){lastAuto=t;o.arm=false}}
+      o.pz=z});
+    TOP.forEach(function(o){o.q={x:q[o.i].x,y:q[o.i].y,z:q[o.i].z};o.b=Math.pow(.5+.5*Math.sin(t*6.283/o.per+o.ph),2.2);o.fr=clamp((o.q.z+.1)/.4,0,1)*TF;o.ck=o.ct===undefined?0:Math.max(0,1-(t-o.ct)/7);o.hv+=((hv===o?1:0)-o.hv)*.12;
+      var l=Math.max(o.b,o.hv*.9,o.ck);
+      c.globalCompositeOperation='lighter';dot(SPR[o.cat],o.q.x,o.q.y,13+12*l,(.24+.5*l)*(.3+.7*o.fr)*TF);if(l>.45)dot(WHITE,o.q.x,o.q.y,1.8+2.7*l,l*.8*o.fr);c.globalCompositeOperation='source-over';
+      var u=((t/10)+o.ph)%1;c.strokeStyle='rgba('+COL[o.cat]+','+((1-u)*(.15+.5*l)*o.fr).toFixed(3)+')';c.lineWidth=1.1;c.beginPath();c.arc(o.q.x,o.q.y,7+34*u,0,7);c.stroke();
+      var a=Math.max(o.b*.9,o.hv,o.ck)*o.fr;if(a>.03)side(o.w,o.q.x,o.q.y+4,a,12,12,COL[o.cat])});
+    waves=waves.filter(function(w){return t-w.t0<7});
+    if(waves.length&&!EX){c.globalCompositeOperation='lighter';waves.forEach(function(w){
+      var age=t-w.t0,fade=Math.pow(Math.max(0,1-age/7),1.4)*Math.min(1,age/.4),fr=age*.5,lastAn=0;
+      function gs(x,y,z){var n=Math.hypot(x,y,z)||1,an=Math.acos(clamp((x*w.c[0]+y*w.c[1]+z*w.c[2])/n,-1,1)),d=an-fr,s=d>0?.15:.36;lastAn=an;return Math.exp(-(d*d)/(s*s))*fade}
+      ED.forEach(function(e){var A=N[e[0]],B=N[e[1]],a=q[e[0]],b=q[e[1]],S=6,
+        gm=gs((A[0]+B[0])/2,(A[1]+B[1])/2,(A[2]+B[2])/2);
+        if(gm<.01&&gs(A[0],A[1],A[2])<.01&&gs(B[0],B[1],B[2])<.01)return;
+        for(var k=0;k<S;k++){var u0=k/S,u1=(k+1)/S,um=(u0+u1)/2,g=gs(A[0]+(B[0]-A[0])*um,A[1]+(B[1]-A[1])*um,A[2]+(B[2]-A[2])*um);
+          if(g<.02)continue;var z=a.z+(b.z-a.z)*um;if(z<-.05)continue;var zz=Math.pow(dep(z),1.6);
+          c.strokeStyle='rgba('+wcol(w.cat,lastAn)+','+(Math.min(1,g)*.74*(.1+.9*zz)).toFixed(3)+')';c.lineWidth=.8+1.2*g;c.beginPath();c.moveTo(a.x+(b.x-a.x)*u0,a.y+(b.y-a.y)*u0);c.lineTo(a.x+(b.x-a.x)*u1,a.y+(b.y-a.y)*u1);c.stroke()}});
+      N.forEach(function(p,i){if(!DOT[i])return;var g=gs(p[0],p[1],p[2]);if(g>.02&&q[i].z>-.05){var dd=.1+.9*Math.pow(dep(q[i].z),1.6);dot(sprC(wcol(w.cat,lastAn)),q[i].x,q[i].y,2.8+8*g,Math.min(1,g*.85)*dd);if(g>.4)dot(WHITE,q[i].x,q[i].y,1.4+2.4*g,(g-.4)*1.0*dd)}})});
+    c.globalCompositeOperation='source-over'}
+  }
+  var sm=W<460;card.style.width=sm?(W-16)+'px':'';card.style.left=sm?W/2+'px':'';card.style.top=sm?H/2+'px':'';card.style.maxHeight=sm?(H-16)+'px':'';
+  var ca=clamp((op-.35)/.65,0,1);card.style.opacity=ca.toFixed(3);card.style.transform=(sm?'translate(-50%,-50%) ':'')+'scale('+(.92+.08*ca).toFixed(3)+')';card.style.visibility=ca>0?'visible':'hidden';
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+vid.addEventListener('pointerdown',function(e){if(opT){closeT();return}mv=0;drag=true;vx=vy=0;lt=performance.now();lx=e.clientX;ly=e.clientY;vid.classList.add('drag');try{vid.setPointerCapture(e.pointerId)}catch(_){}});
+vid.addEventListener('pointermove',function(e){var r=vid.getBoundingClientRect();if(opT){hv=null;vid.style.cursor='';return}hv=near(e.clientX-r.left,e.clientY-r.top);if(hv&&!drag)trig(hv);if(!drag){vid.style.cursor=hv?'pointer':'';return}
+  var dx=e.clientX-lx,dy=e.clientY-ly,m=Math.hypot(dx,dy);mv+=Math.abs(dx)+Math.abs(dy);
+  var now=performance.now(),el=Math.max(8,now-lt)/1000;lt=now;
+  if(m>0){M=ortho(mul(rA(dy/m,dx/m,m*.008),M));vx=.6*vx+.4*dy*.008/el;vy=.6*vy+.4*dx*.008/el;if(m>=1){dirX=.5*dirX+.5*dx/m;dirY=.5*dirY+.5*dy/m;var n=Math.hypot(dirX,dirY)||1;dirX/=n;dirY/=n}}
+  lx=e.clientX;ly=e.clientY});
+vid.addEventListener('pointerup',function(e){if(drag&&mv>=6){var sw=Math.hypot(vx,vy),cap=3;if(sw>cap){vx*=cap/sw;vy*=cap/sw}if(performance.now()-lt>120){vx=vy=0}wx=vx;wy=vy}if(drag&&mv<6){var r=vid.getBoundingClientRect();openT(near(e.clientX-r.left,e.clientY-r.top))}drag=false;vid.classList.remove('drag')});
+vid.addEventListener('pointercancel',function(){drag=false;vid.classList.remove('drag')});
+window.onlybimSphere={open:function(k){openT(TOP[k])},close:closeT,maillage:MAILLAGE,reglages:DETAIL};
+vid.addEventListener('pointerleave',function(){if(!drag)hv=null});
+})();
+</script>
+<script>
+/* la phrase d'accroche remplit exactement la largeur entre les marges (le point touche la marge de droite) */
+(function(){
+var t=document.querySelector('.hero .tagline');if(!t)return;
+function fit(){
+  if(window.innerWidth<821){t.style.removeProperty('font-size');return}
+  t.style.setProperty('font-size','100px','important');
+  var r=document.createRange();r.selectNodeContents(t);
+  var w=r.getBoundingClientRect().width,box=t.getBoundingClientRect().width;
+  if(w>0)t.style.setProperty('font-size',(Math.min(Math.floor(box/w*100*100)/100,130))+'px','important');
+}
+fit();window.addEventListener('resize',fit);window.addEventListener('load',function(){fit();setTimeout(fit,400);setTimeout(fit,1500)});
+if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(fit);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',fit)}
+})();
+</script>
+</body>
+</html>
