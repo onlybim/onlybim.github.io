@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Estimer un projet · OnlyBim</title>
+<meta name="claude:search" content="Calculateur de prix pour des services BIM. On entre les tâches, les heures, l'urgence et le mode de facturation (taux régulier ou crédit prépayé), et le total se calcule automatiquement, avant taxes.">
+<style>
+:root{--bg:#0C0A16;--card:#1E1629;--ink:#EEF0FA;--muted:#B9C2D6;--line:#3A2B49;--acc:#C5A8DC;--soft:#3A2B49;--fill:#8A55A8;--logo:#A57BC2;--warn:#ff9c7e;color-scheme:dark}
+:root[data-style="2"]{--bg:#FFFFFF;--card:#FFFFFF;--ink:#0F1A24;--muted:#55636F;--line:#E3E8EC;--acc:#0B73B8;--soft:#E4F2FA;--fill:#0B73B8;--logo:#0B73B8;--warn:#a23b1f;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px 16px}
+main{max-width:720px;margin:0 auto;display:grid;gap:16px}
+h1{font-size:1.6rem;margin:0}h2{font-size:1.05rem;margin:0 0 12px}
+p{margin:0}.muted{color:var(--muted);font-size:.9rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+label{display:grid;gap:4px;font-size:.85rem;color:var(--muted);min-width:0}
+select,input,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%;min-width:0}
+button{cursor:pointer;width:auto}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modes button{width:100%}
+.modes button[aria-pressed="true"]{background:var(--soft);border-color:var(--acc);font-weight:600}
+.line{display:grid;grid-template-columns:110px 1fr;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .serv{grid-column:1/-1}
+.foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.foot button{padding:4px 10px;font-size:.85rem}
+dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+dt{color:var(--muted)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.total{font-size:2rem;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums;margin-bottom:12px}
+.warn{color:var(--warn);font-weight:600;margin-top:12px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tabs button{width:100%}.tabs button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+.pane{display:grid;gap:16px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.cost{white-space:pre-line}
+[hidden]{display:none!important}
+
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-size:1.9rem;font-weight:800;letter-spacing:-.025em}
+section{border-radius:16px;padding:20px}select,input{border-radius:12px}button{border-radius:999px;font-weight:600}
+.tabs button[aria-selected="true"]{background:var(--fill);border-color:var(--fill);color:#fff}
+.total{font-weight:800;letter-spacing:-.025em}
+.bar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:8px}
+.styles{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px}
+.styles button{border:0;padding:6px 14px;font-size:.88rem;background:transparent;color:var(--muted)}
+.styles button[aria-pressed="true"]{background:var(--soft);color:var(--ink)}
+#print{padding:9px 18px;font-size:.88rem}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:24px;letter-spacing:-.02em;margin-bottom:14px;color:var(--ink);text-decoration:none}
+.logo b{color:var(--logo)}.logo svg{color:var(--logo)}
+#keep{background:var(--fill);border-color:var(--fill);color:#fff}
+#keep:disabled{opacity:.5;cursor:default}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.est{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.est input{font-weight:700}
+.est .cost{overflow-wrap:anywhere}
+.est .big{font-size:1.45rem;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
+.est .diff{font-weight:700}
+.est .acts{display:flex;gap:6px;margin-top:auto}
+.est .acts button{padding:4px 12px;font-size:.85rem}
+#doc{display:none}
+@page{size:letter;margin:15mm 18mm}
+@media print{
+:root,:root[data-style]{color-scheme:light}
+html,body{background:#fff;color:#111;margin:0;padding:0;font-size:10.5pt}
+main{display:none}#doc{display:block}
+#doc .head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #111;padding-bottom:10px}
+#doc .head div{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17pt}
+#doc h1{font-size:17pt;margin:24px 0 2px;color:#111}
+#doc table{width:100%;border-collapse:collapse;margin-top:18px}
+#doc th,#doc td{text-align:right;padding:7px 0 7px 10px;border-bottom:1px solid #ccc;vertical-align:top}
+#doc th{border-bottom:2px solid #111;font-size:9pt}
+#doc th:first-child,#doc td:first-child{text-align:left;padding-left:0}
+#doc tr{break-inside:avoid}
+#doc .compare{break-inside:avoid}
+#doc .compare th,#doc .compare td{text-align:left}
+#doc .cost{white-space:pre-line}
+#doc .sum{display:flex;justify-content:space-between;gap:16px;padding:3px 0}
+#doc .sums{margin-top:18px;border-top:2px solid #111;padding-top:8px;break-inside:avoid}
+#doc .grand{font-weight:800;font-size:14pt;padding-top:8px}
+#doc .note{margin-top:10px;color:#333;break-before:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="bar"><a href="/consultation/" style="margin-right:auto;color:var(--muted);font-size:.9rem;text-decoration:none">← Retour à la consultation</a><div class="styles" role="group" aria-label="Style d'affichage"><button type="button" id="st1" aria-pressed="true">Style 1</button><button type="button" id="st2" aria-pressed="false">Style 2</button></div><button type="button" id="print">Imprimer</button></div>
+<a class="logo" href="/consultation/"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg><span>Only<b>Bim</b></span></a>
+<h1>Calculateur de tarifs BIM</h1>
+<p class="muted">Estimation selon les tâches et les heures. Taux horaires en dollars canadiens, avant taxes.</p>
+</header>
+
+<div class="pane" id="pEst">
+
+<section>
+<h2>Mode de facturation</h2>
+<div class="modes">
+<button type="button" id="mReg" aria-pressed="true">Taux horaire régulier</button>
+<button type="button" id="mBank" aria-pressed="false">Crédit prépayé</button>
+</div>
+<div id="bankBox" hidden style="margin-top:12px;display:grid;gap:8px">
+<label>Montant du crédit restant en banque
+<input id="bank" type="number" inputmode="numeric" min="0" step="100" placeholder="Ex. : 2 200"></label>
+<p class="muted" id="bankMsg" style="margin:0"></p>
+<p class="muted">Crédit payé d'avance, avec 15 % de rabais sur chaque tâche. Par exemple, 4 000 $ de services coûtent 3 400 $. Valide 6 mois ; le solde non utilisé est perdu.</p>
+</div>
+</section>
+
+<section>
+<h2>Tâches</h2>
+<p class="muted" id="rushNote" hidden style="margin-bottom:4px">Urgence : le supplément s'applique sur le taux horaire après le rabais du crédit. Le rabais reste donc acquis, même en urgence.</p>
+<div id="lines"></div>
+<button type="button" id="add" style="margin-top:12px">Ajouter une tâche</button>
+<p class="muted" style="margin-top:10px">Urgence : les délais sont évalués selon la taille du mandat et confirmés avant le début. Certaines tâches ne peuvent pas être livrées dans un délai serré : le supplément ne garantit pas la disponibilité.</p>
+</section>
+
+<section aria-live="polite">
+<h2 id="totLabel">Total avant taxes</h2>
+<div class="total" id="total"></div>
+<dl id="detail"></dl>
+<p class="warn" id="warn" hidden></p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+<button type="button" id="copy">Copier le résumé</button>
+<button type="button" id="keep">Garder pour comparer</button>
+</div>
+</section>
+<section id="cmp" hidden>
+<h2>Comparer des estimations</h2>
+<div id="cards"></div>
+<p class="muted" style="margin-top:10px">Gardées dans ce navigateur seulement. 3 estimations au maximum.</p>
+</section>
+</div>
+
+</main>
+<div id="doc"></div>
+<script>
+const SERVICES=[
+["Maquettes 3D, plans et calcul des quantités",84],
+["Familles 2D",80],
+["Familles 3D",84],
+["Familles paramétriques complexes",89],
+["Qualité, organisation des maquettes et coordination multidisciplinaire",94],
+["Méthodes de travail et standardisation",114],
+["Automatisation et intelligence artificielle",119]];
+const RUSH=[["Aucune urgence",0],["Délai serré : 3 à 5 jours ouvrables (+15 %)",15],["24 à 48 h ou soir (+25 %)",25],["Jour même ou fin de semaine (+40 %)",40]];
+const BANKS={20:10,40:15,60:15};
+const bankOff=s=>s>=40?0.15:0.10;
+function bankSize(){return Math.max(0,Math.round(+$("bank").value||0))/100}
+const $=id=>document.getElementById(id);
+const money=n=>n.toLocaleString("fr-CA",{style:"currency",currency:"CAD"});
+const num=n=>n.toLocaleString("fr-CA",{maximumFractionDigits:2});
+const val=el=>Math.max(0,parseFloat(el.value)||0);
+const cents=n=>Math.round(n*100)/100;
+let bankMode=false;
+
+function addLine(service,hours,rush,box="lines"){
+  const d=document.createElement("div");d.className="line";
+  d.innerHTML='<label class="serv">Service<select class="s"></select></label>'+
+  '<label>Heures<input class="h" type="number" min="0" step="0.25" inputmode="decimal"></label>'+
+  '<label>Urgence<select class="r"></select></label>'+
+  '<div class="foot"><span class="muted cost"></span><button type="button">Retirer</button></div>';
+  const s=d.querySelector(".s"),r=d.querySelector(".r");
+  s.add(new Option("Choisir un service",""));
+  SERVICES.forEach((x,i)=>s.add(new Option(x[0]+" ("+x[1]+" $ / h)",i)));
+  RUSH.forEach(x=>r.add(new Option(x[0],x[1])));
+  s.value=service;r.value=rush;d.querySelector(".h").value=hours;
+  d.querySelector("button").onclick=()=>{d.remove();calc()};
+  $(box).appendChild(d);
+}
+
+function describe(el,h,rate,off,r,cost){
+  const full=cents(h*rate*(1+r)), L=["Taux régulier : "+money(rate)+" / h"];
+  if(off) L.push("Rabais du crédit prépayé : "+off*100+" %","Taux horaire avec rabais préférentiel de "+off*100+" % : "+money(cents(rate*(1-off)))+" / h");
+  if(r) L.push("Supplément d'urgence : +"+r*100+" %","Taux horaire avec urgence : "+money(cents(rate*(1-off)*(1+r)))+" / h");
+  L.push("Heures : "+num(h)+" h");
+  if(off) L.push("Tarif total au taux régulier : "+money(full),"Tarif total avec le rabais : "+money(cost),"Économie : "+money(cents(full-cost)));
+  else L.push("Tarif total : "+money(cost));
+  el.textContent=L.join("\n");
+}
+
+let summary="";
+function calc(){
+  const size=bankSize(), off=bankMode?0.15:0;
+  $("bankMsg").textContent="Les tâches sont déduites de ce montant, avec 15 % de rabais.";
+  let work=0,regular=0,extra=0,hours=0,rows=[];
+  document.querySelectorAll("#lines .line").forEach(d=>{
+    if(d.querySelector(".s").value===""){d.querySelector(".cost").textContent=val(d.querySelector(".h"))?"Choisir un service pour calculer.":"";return}
+    const [name,rate]=SERVICES[+d.querySelector(".s").value];
+    const h=val(d.querySelector(".h")), r=+d.querySelector(".r").value/100;
+    const cost=cents(h*rate*(1-off)*(1+r));
+    work+=cost;regular+=cents(h*rate*(1+r));extra+=cents(h*rate*(1-off)*r);hours+=h;
+    describe(d.querySelector(".cost"),h,rate,off,r,cost);
+    rows.push(name+" : "+num(h)+" h"+(r?" (urgence +"+r*100+" %)":"")+" = "+money(cost));
+  });
+  const items=[["Heures de travail",num(hours)+" h"]];
+  if(extra) items.push(["Dont suppléments d'urgence",money(extra)]);
+  let total,warn="";
+  if(bankMode){
+    const price=size*100, left=cents(price-work), have=size>0;
+    total=work;
+    items.push(...(have?[["Crédit restant au départ",money(price)],["Solde restant après ces tâches",money(Math.max(0,left))]]:[]),["Mêmes tâches au taux régulier",money(regular)]);
+    if(work) items.push(["Économie",money(cents(regular-work))]);
+    if(have&&left<0) warn="Les tâches dépassent le crédit restant de "+money(-left)+". Retirer des tâches ou prévoir le reste au taux régulier.";
+    $("totLabel").textContent="Coût de ces tâches";
+  }else{
+    total=work;
+    $("totLabel").textContent="Total avant taxes";
+  }
+  $("total").textContent=money(total);
+  const dl=$("detail");dl.textContent="";
+  items.forEach(([k,v])=>{const a=document.createElement("dt"),b=document.createElement("dd");a.textContent=k;b.textContent=v;dl.append(a,b)});
+  $("warn").textContent=warn;$("warn").hidden=!warn;
+  summary=["Estimation de services BIM",...rows,...items.map(i=>i[0]+" : "+i[1]),$("totLabel").textContent+" : "+money(total),warn].filter(Boolean).join("\n");
+}
+
+function setMode(b){
+  bankMode=b;$("bankBox").hidden=!b;$("rushNote").hidden=!b;
+  $("mBank").setAttribute("aria-pressed",b);$("mReg").setAttribute("aria-pressed",!b);calc();
+}
+$("mReg").onclick=()=>setMode(false);
+$("mBank").onclick=()=>setMode(true);
+$("add").onclick=()=>{addLine("","",0);calc()};
+document.addEventListener("input",()=>{calc()});
+
+$("copy").onclick=async e=>{
+  const btn=e.target;
+  try{await navigator.clipboard.writeText(summary);btn.textContent="Résumé copié"}
+  catch(_){btn.textContent="Copie impossible : sélectionner le texte à la main"}
+  setTimeout(()=>btn.textContent="Copier le résumé",2500);
+};
+function setStyle(n){
+  document.documentElement.dataset.style=n;
+  $("st1").setAttribute("aria-pressed",n==="1");$("st2").setAttribute("aria-pressed",n==="2");
+  try{localStorage.setItem("bim-style",n)}catch(_){}
+}
+$("st1").onclick=()=>setStyle("1");
+$("st2").onclick=()=>setStyle("2");
+let st="1";try{st=localStorage.getItem("bim-style")==="2"?"2":"1"}catch(_){}
+setStyle(st);
+
+// Version imprimée : toujours un document noir sur blanc, bâti à partir de l'onglet affiché
+function buildDoc(){
+  const doc=$("doc");doc.textContent="";
+  const el=(tag,text,cls,parent=doc)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;parent.appendChild(e);return e};
+  const head=el("div","","head"),brand=el("div","","",head);
+  brand.innerHTML=document.querySelector(".logo svg").outerHTML;el("span","OnlyBim","",brand);
+  el("span","onlybim.ca","",head);
+  const sui=false, bank=bankMode, size=bankSize(), off=bank?0.15:0;
+  const compare=!sui&&saved.length>0;
+  if(compare&&!currentLines().length){printComparison(doc);el("p","Montants en dollars canadiens, taxes en sus.","note");return}
+  el("h1",sui?"Suivi de la banque d'heures":"Estimation de services BIM");
+  const name=sui?$("cName").value.trim():"";
+  el("div",["Date : "+new Date().toLocaleDateString("fr-CA",{dateStyle:"long"}),name?"Client : "+name:"",bank?(size?"Crédit restant de "+money(size*100)+" (rabais de 15 %)":"Crédit prépayé (rabais de 15 %)"):""].filter(Boolean).join(" · "));
+  const table=el("table"),tr=(cells,tag,parent)=>{const row=el("tr","","",parent);cells.forEach(c=>el(tag,c,"",row))};
+  tr(["Service","Heures","Taux régulier","Urgence",off?"Montant avec rabais":"Montant"],"th",el("thead","","",table));
+  const body=el("tbody","","",table);
+  document.querySelectorAll((sui?"#sLines":"#lines")+" .line").forEach(d=>{
+    if(d.querySelector(".s").value==="")return;
+    const [service,rate]=SERVICES[+d.querySelector(".s").value];
+    const h=val(d.querySelector(".h")), r=+d.querySelector(".r").value/100;
+    if(h) tr([service,num(h),money(rate),r?"+"+r*100+" %":"Aucune",money(cents(h*rate*(1-off)*(1+r)))],"td",body);
+  });
+  const sums=el("div","","sums");
+  const pairs=[...document.querySelectorAll(sui?"#sDetail dt":"#detail dt")].map(dt=>[dt.textContent,dt.nextElementSibling.textContent]);
+  if(sui){pairs.push(["Nouveau solde",$("sTotal").textContent]);if($("cExp").value)pairs.push(["Échéance",$("cExp").value])}
+  else pairs.push([$("totLabel").textContent,$("total").textContent]);
+  pairs.forEach(([k,v],i)=>{const line=el("div","",i===pairs.length-1&&!sui?"sum grand":"sum",sums);el("span",k,"",line);el("span",v,"",line)});
+  const warn=$(sui?"sWarn":"warn");if(!warn.hidden)el("p",warn.textContent,"note");
+  if(compare)printComparison(doc);
+  el("p","Montants en dollars canadiens, taxes en sus.","note");
+}
+// Comparaison : jusqu'à 3 estimations gardées dans le navigateur
+let saved=[];
+try{const v=JSON.parse(localStorage.getItem("bim-cmp")||"[]");if(Array.isArray(v))saved=v.filter(e=>e&&Array.isArray(e.lines)&&e.lines.every(l=>SERVICES[l.s])&&(!e.bank||e.size>=0)).slice(0,3)}catch(_){}
+const keepSaved=()=>{try{localStorage.setItem("bim-cmp",JSON.stringify(saved))}catch(_){}};
+const currentLines=()=>[...document.querySelectorAll("#lines .line")].map(d=>({s:d.querySelector(".s").value,h:val(d.querySelector(".h")),r:+d.querySelector(".r").value})).filter(l=>l.s!==""&&l.h>0);
+function sumUp(e){
+  const off=e.bank?0.15:0;
+  const cost=cents(e.lines.reduce((t,l)=>t+cents(l.h*SERVICES[l.s][1]*(1-off)*(1+l.r/100)),0));
+  const pay=e.bank?e.size*100:cost;
+  return {cost,pay,
+    mode:e.bank?(e.size?"Crédit restant de "+money(e.size*100)+" (rabais de 15 %)":"Crédit prépayé (rabais de 15 %)"):"Taux régulier",
+    tasks:e.lines.map(l=>SERVICES[l.s][0]+" : "+num(l.h)+" h"+(l.r?" (urgence +"+l.r+" %)":""))};
+}
+function bankLines(x,e){
+  if(!e.bank) return [];
+  if(!x.pay) return ["Crédit restant non précisé"];
+  const left=cents(x.pay-x.cost);
+  return ["Crédit restant : "+money(x.pay),left<0?"Dépasse le crédit de "+money(-left):"Solde restant : "+money(left)];
+}
+function diffText(x,first){
+  const d=cents(x.cost-first.cost);
+  return d===0?"Même coût que «\u00a0"+first.name+"\u00a0»":money(Math.abs(d))+(d<0?" de moins":" de plus")+" que «\u00a0"+first.name+"\u00a0»";
+}
+const summed=()=>saved.map(e=>Object.assign(sumUp(e),{name:e.name,e}));
+function node(tag,text,cls,parent){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;parent.appendChild(n);return n}
+function keepButton(){
+  const full=saved.length>=3, empty=!currentLines().length;
+  $("keep").disabled=full||empty;
+  $("keep").textContent=full?"3 estimations gardées (retirer pour en ajouter)":"Garder pour comparer";
+}
+function showSaved(){
+  const box=$("cards");box.textContent="";
+  const all=summed();
+  all.forEach((x,i)=>{
+    const c=node("div","","est",box);
+    const name=node("input","","",c);name.value=x.name;name.setAttribute("aria-label","Nom de l'estimation");
+    name.onchange=()=>{saved[i].name=name.value.trim()||"Estimation "+(i+1);keepSaved();showSaved()};
+    node("div",[...x.tasks,x.mode].join("\n"),"muted cost",c);
+    const t=node("div","","",c);node("div","Coût des tâches","muted",t);node("div",money(x.cost),"big",t);
+    if(x.e.bank)node("div",bankLines(x,x.e).join("\n"),"muted cost",c);
+    if(i) node("div",diffText(x,all[0]),"diff",c);
+    const acts=node("div","","acts",c);
+    const load=node("button","Reprendre","",acts),del=node("button","Retirer","",acts);
+    load.type=del.type="button";
+    load.onclick=()=>{
+      $("lines").textContent="";
+      x.e.lines.forEach(l=>addLine(l.s,l.h,l.r));
+      if(x.e.bank)$("bank").value=Math.round(x.e.size*100);
+      setMode(x.e.bank);keepButton();$("lines").scrollIntoView({behavior:"smooth",block:"start"});
+    };
+    del.onclick=()=>{saved.splice(i,1);keepSaved();showSaved()};
+  });
+  $("cmp").hidden=!saved.length;
+  keepButton();
+}
+$("keep").onclick=()=>{
+  const lines=currentLines();
+  if(!lines.length||saved.length>=3) return;
+  let n=1;while(saved.some(e=>e.name==="Estimation "+n))n++;
+  saved.push({name:"Estimation "+n,bank:bankMode,size:bankSize(),lines});
+  keepSaved();showSaved();
+};
+["input","change","click"].forEach(t=>$("pEst").addEventListener(t,()=>setTimeout(keepButton)));
+function printComparison(doc){
+  const all=summed();
+  const block=node("div","","compare",doc);
+  node("h1","Comparaison des estimations","",block);
+  const table=node("table","","",block),head=node("tr","","",node("thead","","",table));
+  node("th","","",head);all.forEach(x=>node("th",x.name,"",head));
+  const body=node("tbody","","",table);
+  const row=(label,get)=>{const tr=node("tr","","",body);node("td",label,"",tr);all.forEach((x,i)=>node("td",get(x,i),"cost",tr))};
+  row("Tâches",x=>x.tasks.join("\n"));
+  row("Facturation",x=>x.mode);
+  row("Coût des tâches",x=>money(x.cost));
+  if(all.some(x=>x.e.bank)) row("Crédit prépayé",x=>bankLines(x,x.e).join("\n")||"Aucune");
+  row("Écart",(x,i)=>i?diffText(x,all[0]):"Référence");
+}
+showSaved();
+addEventListener("beforeprint",buildDoc);
+$("print").onclick=()=>{buildDoc();window.print()};
+addLine("","",0);calc();
+</script>
+</body>
+</html>
